@@ -115,7 +115,7 @@ export function RsvpSection({ grupoInvitados, cupos, linkCode, mesa }) {
           setState({
             kind: 'confirmed',
             nombres: result.data.nombres,
-            mesa: normalizeMesa(result.data.mesaAsignada) ?? mesaAsignada,
+            mesa: mesaAsignada ?? normalizeMesa(result.data.mesaAsignada),
           })
         } else if (result.kind === 'declined') {
           setState({ kind: 'declined', nombres: result.data.nombres })

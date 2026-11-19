@@ -13,6 +13,7 @@ import { PanelTablePagination } from '../../../shared/components/PanelTablePagin
 import { usePanelTablePagination } from '../../../shared/hooks/usePanelTablePagination.js'
 import { asText } from '../../../shared/utils/asText.js'
 import { rsvpCreatedAtIso } from '../../invitations/templates/boda/utils/rsvpConfirmation.js'
+import { withCurrentLinkData } from '../../invitations/core/utils/rsvpLinkSync.js'
 import { ClientRsvpProgressBar, sumLatestRespondedCupos } from './ClientRsvpProgressBar.jsx'
 
 /**
@@ -45,7 +46,7 @@ export function ClientResponsesPanel({ projectId, projectTitle }) {
       setTotalInvitedPeople(
         links.reduce((sum, link) => sum + (Number.isFinite(link.cupos) ? link.cupos : 0), 0),
       )
-      setRows(data)
+      setRows(withCurrentLinkData(data, links))
     } catch {
       setError('No se pudieron cargar las confirmaciones.')
     } finally {

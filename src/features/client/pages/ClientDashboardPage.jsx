@@ -7,6 +7,7 @@ import { listGuestLinks, listMyProjectsWithLinkUsage } from '../services/clientP
 import { buildClientDashboard, pickFeaturedProject } from '../utils/clientDashboardModel.js'
 import { PanelShell } from '../../../shared/layouts/PanelShell.jsx'
 import { ROLES } from '../../../shared/constants/roles.js'
+import { withCurrentLinkData } from '../../invitations/core/utils/rsvpLinkSync.js'
 import { firstName, greeting } from '../../../shared/utils/eventInfo.js'
 
 export function ClientDashboardPage() {
@@ -51,7 +52,9 @@ export function ClientDashboardPage() {
     let cancelled = false
     Promise.all([listGuestLinks(featured.id), listRsvps(featured.id).catch(() => [])])
       .then(([links, rsvps]) => {
-        if (!cancelled) setDetail({ projectId: featured.id, links, rsvps })
+        if (!cancelled) {
+          setDetail({ projectId: featured.id, links, rsvps: withCurrentLinkData(rsvps, links) })
+        }
       })
       .catch(() => {
         if (!cancelled) {

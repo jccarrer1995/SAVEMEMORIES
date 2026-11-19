@@ -59,8 +59,8 @@ export function RsvpSection({ grupoInvitados, cupos, linkCode, mesa }) {
   const showTicket = Boolean(guestConfirmation)
   const showDecline = Boolean(guestDecline)
 
-  const ticketMesa =
-    normalizeMesa(guestConfirmation?.mesaAsignada) ?? mesaAsignada
+  // La mesa actual del enlace manda: si la cambiaron después de confirmar, el ticket se actualiza.
+  const ticketMesa = mesaAsignada ?? normalizeMesa(guestConfirmation?.mesaAsignada)
 
   function handleConfirmed({ confirmacion, nombres }) {
     if (isAttendanceConfirmed(confirmacion)) {

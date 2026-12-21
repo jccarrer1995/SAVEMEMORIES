@@ -48,6 +48,13 @@ export const TEMPLATES = [
     available: true,
   },
   {
+    id: 'despedida',
+    name: 'Despedida de soltera',
+    description: 'Pantalla de bloqueo con chats, stickers que se mueven, playlist del plan y pase VIP.',
+    demoPath: '/demo/despedida',
+    available: true,
+  },
+  {
     id: 'baby',
     name: 'Baby shower',
     description: 'Tonos pasteles, sobre animado y confirmación de asistencia.',
@@ -83,7 +90,7 @@ export const FAQ_ITEMS = [
   {
     question: '¿Puedo ver una demo antes de contratar?',
     answer:
-      'Sí. Tenemos una invitación de boda demo en vivo para que explores la experiencia completa del invitado.',
+      'Sí. Tenemos demos en vivo de boda, quinceañera, despedida de soltera y baby shower para que explores la experiencia completa del invitado.',
   },
   {
     question: '¿Los invitados necesitan crear cuenta?',

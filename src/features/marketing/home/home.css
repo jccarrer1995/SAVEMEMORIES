@@ -1696,11 +1696,7 @@
     gap: 3rem;
   }
 
-  .sm-templates {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .sm-templates .sm-template-cell:nth-child(2) {
+  .sm-templates .sm-template-cell:nth-child(even) {
     margin-top: 72px;
   }
 
@@ -1726,6 +1722,11 @@
 }
 
 @media (min-width: 1024px) {
+  .sm-templates {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+
   .sm-hero {
     min-height: 100svh;
     display: flex;

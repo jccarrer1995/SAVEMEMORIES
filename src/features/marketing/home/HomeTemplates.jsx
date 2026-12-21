@@ -6,6 +6,7 @@ import { IMAGES } from './homeMedia.js'
 const TEMPLATE_IMAGES = {
   boda: IMAGES.palmCouple,
   xv: IMAGES.quince,
+  despedida: IMAGES.bacheloretteDance,
   baby: IMAGES.babyBear,
 }
 

@@ -7,6 +7,7 @@ export const TEMPLATE_OPTIONS = [
   { id: 'babyshower', label: 'Baby shower', available: true },
   { id: 'despedida', label: 'Despedida de soltera Juvenil', available: true },
   { id: 'teen-halloween', label: 'Teen halloween', available: true },
+  { id: 'dark-halloween', label: 'Dark halloween (adultos)', available: true },
 ]
 
 /**
@@ -59,6 +60,23 @@ export function getTemplateFormFeatures(templateId) {
     }
   }
 
+  if (templateId === 'dark-halloween') {
+    return {
+      ...base,
+      showPadres: false,
+      showDressCode: false,
+      showPaleta: true,
+      showNinos: false,
+      editableCronograma: true,
+      paletaEstiloPlaceholder: 'Negro riguroso',
+      paletaDetalleLabel: 'Detalle de vestimenta (máscara, tema…)',
+      paletaDetallePlaceholder: 'Con máscara hasta la medianoche',
+      musicaLabel: 'Música (URL). Vacía: suena la música sombría incluida',
+      regalosLabel: 'Condiciones para entrar (una por línea)',
+      cronogramaPlaceholder: '21:00 - Recepción\n22:00 - Cena\n00:00 - Se abre la última puerta',
+    }
+  }
+
   if (templateId === 'teen-halloween') {
     return {
       ...base,
@@ -70,7 +88,7 @@ export function getTemplateFormFeatures(templateId) {
       paletaEstiloPlaceholder: 'Disfraz obligatorio',
       paletaDetalleLabel: 'Detalle del disfraz (premio, tema…)',
       paletaDetallePlaceholder: 'Hay premio para el mejor disfraz',
-      musicaLabel: 'Música (URL). Vacía: suena el vals embrujado incluido',
+      musicaLabel: 'Música (URL). Vacía: suena la de la plantilla',
       regalosLabel: 'Reglas de la fiesta (una por línea)',
       cronogramaPlaceholder: '20:00 - Se abren las puertas\n21:00 - Desfile de disfraces\n23:00 - Baile',
     }
@@ -117,7 +135,7 @@ export function getProjectFieldLabels(templateId) {
     }
   }
 
-  if (templateId === 'teen-halloween') {
+  if (templateId === 'teen-halloween' || templateId === 'dark-halloween') {
     return {
       novio: 'Nombre de la fiesta',
       novia: 'Quién invita',

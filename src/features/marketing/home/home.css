@@ -1884,7 +1884,7 @@
 
 @media (min-width: 1160px) {
   .sm-showcase {
-    --per-row: 5;
-    --gap: 20px;
+    max-width: 1080px;
+    margin-inline: auto;
   }
 }

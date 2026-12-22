@@ -1,0 +1,729 @@
+/* ──────────────────────────────────────────────────────────
+   Dark halloween · Vigilia
+   Fotografía y silencio. Un solo color: la ventana encendida de la portada.
+   Casi nada se mueve; el miedo está en las imágenes.
+   ────────────────────────────────────────────────────────── */
+
+.dh-site {
+  --dh-black: #07080a;
+  --dh-ash: #101216;
+  --dh-bone: #dcd7cb;
+  --dh-smoke: #a19d93;
+  --dh-window: #e3b545;
+  --dh-serif: 'Crimson Text', 'IM Fell Double Pica', 'Iowan Old Style', Palatino, serif;
+  --dh-mono: 'Share Tech Mono', ui-monospace, Consolas, monospace;
+
+  min-height: 100dvh;
+  overflow-x: clip;
+  background: var(--dh-black);
+  color: var(--dh-bone);
+  font-family: var(--dh-serif);
+  font-size: 1.3125rem;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dh-site *,
+.dh-site *::before,
+.dh-site *::after {
+  box-sizing: border-box;
+}
+
+.dh-site ::selection {
+  background: var(--dh-window);
+  color: var(--dh-black);
+}
+
+.dh-site :focus-visible {
+  outline: 2px solid var(--dh-window);
+  outline-offset: 4px;
+}
+
+/* ── Pasillo ────────────────────────────────────────────── */
+.dh-corridor {
+  --h: max(100svh, 133.4vw);
+
+  position: absolute;
+  top: min(0px, calc(50svh - var(--h) * 0.42));
+  left: 50%;
+  width: calc(var(--h) * 0.75);
+  height: var(--h);
+  transform: translateX(-50%);
+}
+
+.dh-corridor img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dh-figure {
+  position: absolute;
+  left: 50%;
+  color: #020203;
+  transform: translateX(-50%);
+}
+
+.dh-figure svg {
+  display: block;
+  width: auto;
+  height: 100%;
+  fill: currentColor;
+}
+
+.dh-figure--far {
+  top: 34.6%;
+  height: 9.4%;
+  filter: blur(1px);
+}
+
+.dh-figure--near {
+  top: 25%;
+  height: 78%;
+  filter: blur(0.55svh);
+}
+
+.dh-figure--camera {
+  top: 33.5%;
+  height: 20%;
+  filter: blur(0.8px);
+}
+
+/* ── Apertura ───────────────────────────────────────────── */
+.dh-intro {
+  --match-x: 50%;
+  --match-y: 70%;
+
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  background: #000;
+}
+
+.dh-intro .dh-corridor {
+  opacity: 0;
+  transition: opacity 0.12s linear;
+}
+
+.dh-intro.is-lit .dh-corridor {
+  opacity: 1;
+  transition: opacity 2.4s ease-in 0.25s;
+}
+
+.dh-matchlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--match-x) var(--match-y), rgba(255, 176, 84, 0.42), rgba(196, 92, 24, 0.16) 26%, transparent 52%);
+  opacity: 0;
+}
+
+.dh-intro.is-lit .dh-matchlight {
+  opacity: 1;
+  animation: dh-flicker 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes dh-flicker {
+  0% {
+    opacity: 0.72;
+  }
+  45% {
+    opacity: 0.95;
+  }
+  70% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.dh-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 57% 42%;
+  filter: grayscale(0.75) contrast(1.2) brightness(0.8);
+  visibility: hidden;
+}
+
+.dh-intro.is-face .dh-face {
+  visibility: visible;
+}
+
+.dh-hold {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  padding: 1.5rem 1.5rem 8.5rem;
+  border: 0;
+  background: none;
+  color: var(--dh-bone);
+  font-family: var(--dh-serif);
+  text-align: center;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dh-hold:focus-visible {
+  outline-offset: -8px;
+}
+
+.dh-intro-guest {
+  font-size: clamp(2rem, 8.5vw, 3rem);
+  line-height: 1.1;
+}
+
+.dh-intro-hint {
+  max-width: 20rem;
+  min-height: 3.6rem;
+  margin-top: 0.75rem;
+  font-size: 1.3125rem;
+  line-height: 1.35;
+  color: var(--dh-smoke);
+  text-shadow: 0 0 14px #000;
+  text-wrap: balance;
+}
+
+.dh-intro.is-lit .dh-intro-guest {
+  opacity: 0;
+}
+
+.dh-intro.is-lit .dh-intro-hint {
+  color: var(--dh-bone);
+}
+
+.dh-intro.is-dark .dh-hold,
+.dh-intro.is-face .dh-hold,
+.dh-intro.is-after .dh-hold {
+  opacity: 0;
+}
+
+.dh-skip {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  min-height: 3rem;
+  padding: 0 1rem;
+  border: 0;
+  background: none;
+  color: var(--dh-smoke);
+  font: 1.125rem var(--dh-serif);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  white-space: nowrap;
+  cursor: pointer;
+  transform: translateX(-50%);
+}
+
+/* ── Portada ────────────────────────────────────────────── */
+.dh-page {
+  animation: dh-emerge 3s ease-out;
+}
+
+@keyframes dh-emerge {
+  from {
+    opacity: 0;
+  }
+}
+
+.dh-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 100svh;
+  min-height: 34rem;
+  overflow: hidden;
+}
+
+.dh-hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 34% 30%;
+}
+
+.dh-hero::after {
+  content: '';
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(180deg, transparent, var(--dh-black) 92%);
+}
+
+.dh-hero-text {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 74rem;
+  margin: 0 auto;
+  padding: 0 1.5rem 5.5rem;
+}
+
+.dh-hero h1 {
+  margin: 0 0 max(0.75rem, 0.2em) -0.04em;
+  font-size: min(calc(88vw / (var(--letters) * 0.46)), 11rem, 26svh);
+  font-weight: 400;
+  line-height: 0.92;
+}
+
+.dh-hero p {
+  margin: 0;
+}
+
+/* ── Secciones ──────────────────────────────────────────── */
+.dh-section {
+  max-width: 74rem;
+  margin: 0 auto;
+  padding: 6rem 1.5rem;
+}
+
+.dh-section h2 {
+  max-width: 18ch;
+  margin: 0;
+  font-size: clamp(2.2rem, 9vw, 3.75rem);
+  font-weight: 400;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.dh-section h2 + p {
+  margin-top: 1rem;
+}
+
+.dh-section p {
+  max-width: 34rem;
+  text-wrap: pretty;
+}
+
+.dh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.6rem 1.6rem;
+  border: 0;
+  background: var(--dh-window);
+  color: var(--dh-black);
+  font: 1.25rem/1.2 var(--dh-serif);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.dh-btn:hover {
+  background: #f1c85c;
+}
+
+.dh-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.dh-btn--quiet,
+.dh-btn--quiet:hover {
+  border: 1px solid var(--dh-smoke);
+  background: none;
+  color: var(--dh-bone);
+}
+
+/* ── Carta ──────────────────────────────────────────────── */
+.dh-letter {
+  padding-block: 5rem 7rem;
+}
+
+.dh-letter p {
+  margin: 0;
+}
+
+.dh-letter .dh-letter-body {
+  max-width: 24ch;
+  margin: 1.25rem 0 1.5rem;
+  font-size: clamp(1.9rem, 7.6vw, 3.25rem);
+  line-height: 1.18;
+}
+
+.dh-letter .dh-letter-from {
+  font-style: italic;
+}
+
+.dh-letter .dh-remaining {
+  margin-top: 5rem;
+  color: var(--dh-smoke);
+}
+
+.dh-remaining strong {
+  font-weight: 400;
+  color: var(--dh-window);
+}
+
+/* ── Cámaras ────────────────────────────────────────────── */
+.dh-cameras {
+  max-width: none;
+  padding-inline: 0;
+}
+
+.dh-cameras h2 {
+  max-width: 74rem;
+  margin: 0 auto;
+  padding-inline: 1.5rem;
+}
+
+.dh-cameras ol {
+  display: grid;
+  gap: 5rem;
+  max-width: 74rem;
+  margin: 3rem auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dh-cameras figure {
+  margin: 0;
+}
+
+.dh-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #0c0e0f;
+}
+
+.dh-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.25) brightness(0.72);
+}
+
+.dh-frame.has-figure img {
+  filter: grayscale(1) contrast(1.05) brightness(1.5);
+}
+
+/* Líneas de video y viñeta de lente barata */
+.dh-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.26) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, 0.72) 100%);
+}
+
+.dh-frame-name,
+.dh-frame-time {
+  position: absolute;
+  z-index: 1;
+  left: 1rem;
+  font-family: var(--dh-mono);
+  font-size: 1rem;
+  white-space: pre;
+  color: #e8ebe6;
+  text-shadow: 0 0 5px #000, 0 0 2px #000;
+}
+
+.dh-frame-name {
+  top: 0.75rem;
+}
+
+.dh-frame-time {
+  bottom: 0.75rem;
+}
+
+.dh-cameras figcaption {
+  display: grid;
+  gap: 0.1rem;
+  padding: 1rem 1.5rem 0;
+}
+
+.dh-cameras figcaption span {
+  color: var(--dh-window);
+}
+
+.dh-cameras figcaption strong {
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+/* ── Lugar y condiciones ────────────────────────────────── */
+.dh-venue p {
+  margin: 0;
+}
+
+.dh-venue h2 {
+  margin-bottom: 1rem;
+}
+
+.dh-venue .dh-aside {
+  margin: 1.75rem 0;
+  color: var(--dh-window);
+}
+
+.dh-terms {
+  display: grid;
+  gap: 4.5rem;
+}
+
+.dh-terms p {
+  margin: 0.75rem 0 0;
+}
+
+.dh-terms ul {
+  display: grid;
+  gap: 1.35rem;
+  max-width: 34rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dh-gallery div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+
+.dh-gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.15) brightness(0.8);
+}
+
+/* ── Respuesta ──────────────────────────────────────────── */
+.dh-form {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 34rem;
+  margin-top: 2.25rem;
+}
+
+.dh-form fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.dh-form legend {
+  padding: 0;
+  color: var(--dh-smoke);
+}
+
+.dh-option {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 3.25rem;
+  border-bottom: 1px solid #2b2e34;
+  cursor: pointer;
+}
+
+.dh-option input {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0;
+  border: 1px solid var(--dh-smoke);
+  border-radius: 50%;
+  background: none;
+  appearance: none;
+}
+
+.dh-option input:checked {
+  border-color: var(--dh-window);
+  background: var(--dh-window);
+  box-shadow: inset 0 0 0 3px var(--dh-black), 0 0 18px rgba(227, 181, 69, 0.55);
+}
+
+.dh-field {
+  display: block;
+}
+
+.dh-field span {
+  display: block;
+  color: var(--dh-smoke);
+}
+
+.dh-field input,
+.dh-field textarea {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.4rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--dh-smoke);
+  border-radius: 0;
+  background: none;
+  color: var(--dh-bone);
+  font: 1.375rem/1.35 var(--dh-serif);
+}
+
+.dh-field input:focus,
+.dh-field textarea:focus {
+  border-color: var(--dh-window);
+  box-shadow: 0 1px 0 var(--dh-window);
+  outline: none;
+}
+
+.dh-form .dh-form-error {
+  margin: 0;
+  color: var(--dh-window);
+}
+
+.dh-form .dh-btn {
+  justify-self: start;
+}
+
+.dh-card {
+  max-width: 34rem;
+  padding: 2.25rem 1.5rem;
+  background: var(--dh-bone);
+  color: var(--dh-black);
+}
+
+.dh-card h2 {
+  font-size: clamp(2rem, 8vw, 2.9rem);
+}
+
+.dh-card dl {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1.5rem 0;
+}
+
+.dh-card dl div {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+}
+
+.dh-card dt {
+  color: #5a564c;
+}
+
+.dh-card dd {
+  margin: 0;
+}
+
+.dh-card p {
+  margin: 1rem 0 0;
+}
+
+/* ── Cierre ─────────────────────────────────────────────── */
+.dh-end {
+  padding-bottom: 7rem;
+}
+
+.dh-end p {
+  margin: 3rem 0 0;
+  font-size: 1.0625rem;
+  color: var(--dh-smoke);
+}
+
+.dh-lightsout {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  background: #000;
+}
+
+.dh-lightsout .dh-corridor {
+  opacity: 0;
+  animation: dh-adapt 6.5s ease-in 1.4s;
+}
+
+/* Como los ojos cuando se acostumbran a la oscuridad */
+@keyframes dh-adapt {
+  70%,
+  78% {
+    opacity: 0.75;
+  }
+  79%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ── Sonido ─────────────────────────────────────────────── */
+.dh-sound {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 45;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 1px solid #3a3d43;
+  border-radius: 50%;
+  background: rgba(7, 8, 10, 0.86);
+  color: var(--dh-bone);
+  cursor: pointer;
+}
+
+/* ── Pantallas anchas ───────────────────────────────────── */
+@media (min-width: 900px) and (orientation: landscape) {
+  .dh-hero-photo {
+    left: auto;
+    width: 62%;
+    object-position: 50% 32%;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 32%);
+    mask-image: linear-gradient(90deg, transparent, #000 32%);
+  }
+}
+
+@media (min-width: 768px) {
+  .dh-hero-text,
+  .dh-section,
+  .dh-cameras h2 {
+    padding-inline: 3rem;
+  }
+
+  .dh-cameras {
+    padding-inline: 0;
+  }
+
+  .dh-cameras li figure {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    align-items: end;
+    gap: 1rem;
+    padding-inline: 3rem;
+  }
+
+  .dh-cameras figcaption strong {
+    font-size: 2.25rem;
+  }
+
+  .dh-card {
+    padding: 3rem;
+  }
+}
+
+@media (min-width: 1000px) {
+  .dh-terms {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dh-page,
+  .dh-intro.is-lit .dh-matchlight {
+    animation: none;
+  }
+}

@@ -68,6 +68,13 @@ export const TEMPLATES = [
     demoPath: '/demo/teen-halloween',
     available: true,
   },
+  {
+    id: 'dark-halloween',
+    name: 'Dark halloween',
+    description: 'Para adultos: un fósforo, un pasillo a oscuras y cámaras que grabaron a alguien en la casa.',
+    demoPath: '/demo/dark-halloween',
+    available: true,
+  },
 ]
 
 export const PROCESS_STEPS = [

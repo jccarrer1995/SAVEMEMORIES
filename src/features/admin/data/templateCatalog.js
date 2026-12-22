@@ -127,6 +127,7 @@ const CATALOG_DETAILS = {
     cover: { src: publicUrl('/home/plantilla-teen-halloween.webp'), alt: 'Calabaza tallada entre velas' },
     palette: ['#0d1a1b', '#ef7a26', '#f6ecd0', '#b8e64c', '#a3221c'],
     demoPath: '/demo/teen-halloween',
+    music: { src: publicUrl('/teen-halloween/background-teen-horror.mp3'), title: 'Música de Teen halloween' },
     sections: [
       'Mansión que se abre a golpes',
       'Portada con calabaza que ríe',
@@ -140,6 +141,27 @@ const CATALOG_DETAILS = {
       'Pacto con boleto al más allá',
     ],
     highlights: ['Puerta interactiva', 'Linterna', 'Disfraces', 'Efectos de sonido', 'RSVP'],
+  },
+  'dark-halloween': {
+    tagline: 'Adultos · terror fotográfico',
+    description:
+      'Casi sin animación. Un fósforo ilumina un pasillo donde hay alguien, y el programa se cuenta con cámaras de seguridad en las que cada hora está más cerca.',
+    cover: { src: publicUrl('/home/plantilla-dark-halloween.webp'), alt: 'Mansión de noche con una ventana encendida' },
+    palette: ['#07080a', '#101216', '#a19d93', '#dcd7cb', '#e3b545'],
+    demoPath: '/demo/dark-halloween',
+    sections: [
+      'Apertura con fósforo',
+      'Portada fotográfica',
+      'Carta al invitado',
+      'Tiempo restante',
+      'Programa en cámaras de seguridad',
+      'Lugar con mapa',
+      'Vestimenta y condiciones',
+      'Galería (opcional)',
+      'Confirmación con tarjeta de entrada',
+      'Cierre a oscuras',
+    ],
+    highlights: ['Fotográfica', 'Da miedo', 'Cámaras', 'Música sombría', 'RSVP'],
   },
 }
 

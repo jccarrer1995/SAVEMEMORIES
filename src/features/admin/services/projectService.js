@@ -7,6 +7,7 @@ import {
 import { asText } from '../../../shared/utils/asText.js'
 import { createDefaultBabyShowerContent } from '../data/defaultBabyShowerContent.js'
 import { createDefaultBodaContent } from '../data/defaultBodaContent.js'
+import { createDefaultDarkHalloweenContent } from '../data/defaultDarkHalloweenContent.js'
 import { createDefaultDespedidaContent } from '../data/defaultDespedidaContent.js'
 import { createDefaultHalloweenContent } from '../data/defaultHalloweenContent.js'
 import { createDefaultXvContent } from '../data/defaultXvContent.js'
@@ -138,6 +139,7 @@ export function projectToFormValues(project) {
 function getDefaultContentForTemplate(templateId) {
   if (templateId === 'babyshower') return createDefaultBabyShowerContent()
   if (templateId === 'despedida') return createDefaultDespedidaContent()
+  if (templateId === 'dark-halloween') return createDefaultDarkHalloweenContent()
   if (templateId === 'teen-halloween') return createDefaultHalloweenContent()
   if (templateId === 'xv') return createDefaultXvContent()
   return createDefaultBodaContent()

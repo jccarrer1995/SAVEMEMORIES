@@ -9,6 +9,7 @@ export const ROUTES = {
   demoDespedida: '/demo/despedida',
   demoQuinceanera: '/demo/quinceanera',
   demoHalloween: '/demo/teen-halloween',
+  demoDarkHalloween: '/demo/dark-halloween',
   legacyResponses: '/respuestas',
   projectResponses: '/respuestas/:projectId',
 }

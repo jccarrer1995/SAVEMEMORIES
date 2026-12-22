@@ -208,10 +208,24 @@ function HauntedDoor() {
   )
 }
 
+/** Fachada a oscuras con una sola ventana encendida. */
+function LitWindow() {
+  return (
+    <>
+      <rect width="200" height="270" rx="7" fill="#0b0d10" />
+      <rect x="86" y="82" width="62" height="96" fill="#e3b545" />
+      <path d="M86 114h62M86 146h62M106.7 82v96M127.3 82v96" stroke="#0b0d10" strokeWidth="4" />
+      <path d="M112 178c0-22 1-34 5-37-3-3-4-13 1-13s4 10 1 13c5 3 6 15 6 37Z" fill="#0b0d10" />
+      <path d="M80 178h74v5H80Z" fill="#1c2026" />
+    </>
+  )
+}
+
 const PIECES = {
   boda: BodaEnvelope,
   xv: PalaceDoors,
   despedida: VipPass,
   baby: MoonNight,
   'teen-halloween': HauntedDoor,
+  'dark-halloween': LitWindow,
 }

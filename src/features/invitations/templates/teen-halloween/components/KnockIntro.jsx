@@ -13,9 +13,9 @@ const ZOOM = [1, 1.35, 1.85, 13]
 /**
  * Apertura: la mansión de noche. Cada golpe a la puerta acerca la cámara y
  * despierta más ojos; al tercero la puerta se abre y salen los murciélagos.
- * @param {{ grupoInvitados: string, onOpen: () => void }} props
+ * @param {{ grupoInvitados: string, onKnock: () => void, onOpen: () => void }} props
  */
-export function KnockIntro({ grupoInvitados, onOpen, }) {
+export function KnockIntro({ grupoInvitados, onKnock, onOpen }) {
   const sfx = useSfx()
   const reduced = useReducedMotion()
   const [knocks, setKnocks] = useState(0)
@@ -28,6 +28,8 @@ export function KnockIntro({ grupoInvitados, onOpen, }) {
     if (open) return
     const next = knocks + 1
     setKnocks(next)
+    // La música arranca con el toque: iOS bloquea el audio que empieza más tarde.
+    onKnock()
     sfx('knock')
     if (next < KNOCKS) {
       sfx('thunder')

@@ -1,8 +1,10 @@
+import { publicUrl } from '../../invitations/core/utils/publicUrl.js'
+
 export const HALLOWEEN_TEMPLATE_ID = 'teen-halloween'
 
 /**
  * En esta plantilla `novio` es el nombre de la fiesta y `novia` quien invita.
- * Sin fotos ni música a propósito: es ilustrada y trae su propia música generada.
+ * Sin fotos a propósito: es ilustrada.
  */
 export function createDefaultHalloweenContent() {
   return {
@@ -41,7 +43,7 @@ export function createDefaultHalloweenContent() {
     noNinos: '',
     invitadosPorDefecto: { nombre: 'Daniela y Mateo', cupos: 2 },
     fotos: { hero: '', galeria: [] },
-    musicaSrc: '',
+    musicaSrc: publicUrl('/teen-halloween/background-teen-horror.mp3'),
   }
 }
 

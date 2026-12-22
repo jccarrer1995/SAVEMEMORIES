@@ -34,8 +34,14 @@ function normalizeProjectAssets(content) {
  */
 function normalizeContentForTemplate(templateId, originalContent, withAssets) {
   if (templateId === 'boda') return applyLegacyBodaContent(withAssets)
-  // Sin música guardada: la quinceañera queda en silencio y Halloween usa su vals generado.
-  if (templateId === 'xv' || templateId === 'teen-halloween') {
+  if (templateId === 'teen-halloween') {
+    return {
+      ...withAssets,
+      musicaSrc: resolveMusicSrc(originalContent.musicaSrc, '/teen-halloween/background-teen-horror.mp3'),
+    }
+  }
+  // Sin música guardada: la quinceañera queda en silencio y Dark halloween usa la suya, generada.
+  if (templateId === 'xv' || templateId === 'dark-halloween') {
     return { ...withAssets, musicaSrc: resolvePublicAssetUrl(originalContent.musicaSrc) }
   }
   if (templateId === 'despedida') {

@@ -6,7 +6,7 @@ import { useSfx } from '../utils/soundContext.js'
 
 const GUESTS = [
   { id: 'vampiro', name: 'El conde', line: 'Yo solo vengo a la barra. Bueno, a los cuellos.' },
-  { id: 'bruja', name: 'La tía Griselda', line: 'Llevo trescientos años ensayando este baile.' },
+  { id: 'bruja', name: 'La tía Brujilda', line: 'Llevo trescientos años ensayando este baile.' },
   { id: 'calavera', name: 'Don Huesos', line: 'No tengo cuerpo para fiestas, pero igual voy.' },
 ]
 

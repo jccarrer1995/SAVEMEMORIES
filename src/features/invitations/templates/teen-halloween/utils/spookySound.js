@@ -1,31 +1,13 @@
 /**
- * Sonido de la plantilla generado con Web Audio (sin archivos): un vals de caja
- * de música y efectos cortos. Todo es original, no necesita licencias.
+ * Efectos de sonido cortos generados con Web Audio (sin archivos).
+ * La música es un mp3 aparte (ver HalloweenInvitationView).
  */
-
-const BEAT = 0.5
-const NOTE = { A2: 110, D3: 146.83, E3: 164.81, F2: 87.31, A3: 220, C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, Gs3: 207.65, Gs4: 415.3, A4: 440, B4: 493.88, C5: 523.25, D5: 587.33, Ds5: 622.25, E5: 659.25, F5: 698.46, Gs5: 830.61, A5: 880 }
-
-/** Un compás por fila: [melodía de 3 tiempos, bajo, acorde]. */
-const WALTZ = [
-  [['A4', 'C5', 'E5'], 'A2', ['C4', 'E4']],
-  [['Ds5', 'E5', 'C5'], 'A2', ['C4', 'E4']],
-  [['B4', 'D5', 'F5'], 'D3', ['D4', 'F4']],
-  [['E5', null, 'B4'], 'E3', ['Gs3', 'D4']],
-  [['C5', 'E5', 'A5'], 'A2', ['A3', 'E4']],
-  [['Gs5', 'F5', 'D5'], 'F2', ['A3', 'D4']],
-  [['E5', 'C5', 'B4'], 'E3', ['Gs3', 'D4']],
-  [['A4', null, null], 'A2', ['C4', 'E4']],
-]
 
 export function createSpookySound() {
   /** @type {AudioContext | null} */
   let ctx = null
   /** @type {GainNode | null} */
   let master = null
-  let timer = 0
-  let nextBar = 0
-  let bar = 0
 
   function ensure() {
     if (ctx) return true
@@ -103,24 +85,6 @@ export function createSpookySound() {
     },
   }
 
-  /** @param {string} name @param {number} at @param {number} gain @param {number} length */
-  function pluck(name, at, gain, length) {
-    tone({ freq: NOTE[name], at, gain, length })
-    tone({ freq: NOTE[name] * 3, at, gain: gain * 0.18, length: length * 0.4 })
-  }
-
-  function schedule() {
-    while (nextBar < ctx.currentTime + 1) {
-      const at = Math.max(0, nextBar - ctx.currentTime)
-      const [melody, bass, chord] = WALTZ[bar % WALTZ.length]
-      melody.forEach((name, i) => name && pluck(name, at + i * BEAT, 0.13, 1.3))
-      pluck(bass, at, 0.16, 1.2)
-      ;[1, 2].forEach((beat) => chord.forEach((name) => pluck(name, at + beat * BEAT, 0.045, 0.5)))
-      nextBar += BEAT * 3
-      bar += 1
-    }
-  }
-
   return {
     /** @param {keyof typeof EFFECTS} name */
     play(name) {
@@ -128,22 +92,11 @@ export function createSpookySound() {
       void ctx.resume()
       EFFECTS[name]?.()
     },
-    startMusic() {
-      if (!ensure() || timer) return
-      void ctx.resume()
-      nextBar = ctx.currentTime + 0.1
-      schedule()
-      timer = window.setInterval(schedule, 300)
-    },
-    /** Corta la música y cualquier efecto en curso. */
+    /** Corta cualquier efecto en curso. */
     silence() {
-      window.clearInterval(timer)
-      timer = 0
       if (ctx) void ctx.suspend()
     },
     close() {
-      window.clearInterval(timer)
-      timer = 0
       if (ctx) void ctx.close()
       ctx = null
     },

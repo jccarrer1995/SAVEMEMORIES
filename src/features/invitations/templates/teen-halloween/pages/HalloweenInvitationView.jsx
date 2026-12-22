@@ -15,10 +15,9 @@ const FONT_HREF =
   'https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Grenze+Gotisch:wght@600;800&display=swap'
 
 /**
- * Efectos siempre generados; la música es la del proyecto o, si no hay, el vals generado.
- * @param {string | undefined} musicaSrc
+ * Efectos generados y música del proyecto (el cargador pone la de la plantilla si no hay otra).
  */
-function useSpookySound(musicaSrc) {
+function useSpookySound() {
   const audioRef = useRef(/** @type {HTMLAudioElement | null} */ (null))
   const synthRef = useRef(/** @type {ReturnType<typeof createSpookySound> | null} */ (null))
   const startedRef = useRef(false)
@@ -27,9 +26,8 @@ function useSpookySound(musicaSrc) {
 
   const startMusic = useCallback(() => {
     startedRef.current = true
-    if (musicaSrc) void audioRef.current?.play().catch(() => {})
-    else synthRef.current?.startMusic()
-  }, [musicaSrc])
+    if (soundOnRef.current) void audioRef.current?.play().catch(() => {})
+  }, [])
 
   const silence = useCallback(() => {
     audioRef.current?.pause()
@@ -40,7 +38,7 @@ function useSpookySound(musicaSrc) {
     synthRef.current = createSpookySound()
     function onVisibility() {
       if (document.hidden) silence()
-      else if (startedRef.current && soundOnRef.current) startMusic()
+      else if (startedRef.current) startMusic()
     }
     document.addEventListener('visibilitychange', onVisibility)
     return () => {
@@ -57,8 +55,8 @@ function useSpookySound(musicaSrc) {
     const next = !soundOn
     soundOnRef.current = next
     setSoundOn(next)
-    if (next) startMusic()
-    else silence()
+    if (!next) silence()
+    else if (startedRef.current) startMusic()
   }
 
   return { audioRef, soundOn, toggleSound, startMusic, sfx }
@@ -80,7 +78,7 @@ export function HalloweenInvitationView({ project, guestInvite, allowQueryParams
       : getDefaultGuestInvite(project))
   const [opened, setOpened] = useState(false)
   const siteRef = useRef(/** @type {HTMLDivElement | null} */ (null))
-  const { audioRef, soundOn, toggleSound, startMusic, sfx } = useSpookySound(project.musicaSrc)
+  const { audioRef, soundOn, toggleSound, startMusic, sfx } = useSpookySound()
   useLook(siteRef)
 
   useEffect(() => {
@@ -106,7 +104,6 @@ export function HalloweenInvitationView({ project, guestInvite, allowQueryParams
   function handleOpened() {
     window.scrollTo(0, 0)
     setOpened(true)
-    if (soundOn) startMusic()
   }
 
   return (
@@ -119,7 +116,7 @@ export function HalloweenInvitationView({ project, guestInvite, allowQueryParams
             <AnimatePresence>
               {!opened ? (
                 <motion.div key="intro" className="hw-intro-layer" exit={{ opacity: 0 }} transition={{ duration: 0.8 }}>
-                  <KnockIntro grupoInvitados={invite.nombre} onOpen={handleOpened} />
+                  <KnockIntro grupoInvitados={invite.nombre} onKnock={startMusic} onOpen={handleOpened} />
                 </motion.div>
               ) : null}
             </AnimatePresence>

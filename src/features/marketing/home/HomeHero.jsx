@@ -1,8 +1,7 @@
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
-import { LEGACY_BODA_PROJECT_ID } from '../../../app/router/routes.js'
 import { SITE, whatsappUrl } from '../data/siteContent.js'
+import { scrollToSection } from '../hooks/useMarketingFonts.js'
 import { ArrowIcon, Photo, SplitText } from './HomeMotion.jsx'
 import { EASE, IMAGES } from './homeMedia.js'
 
@@ -173,9 +172,16 @@ export function HomeHero() {
                 <ArrowIcon />
               </span>
             </a>
-            <Link to={`/invitacion/${LEGACY_BODA_PROJECT_ID}`} className="sm-btn sm-btn--ghost">
-              Ver demo en vivo
-            </Link>
+            <a
+              href="#plantillas"
+              className="sm-btn sm-btn--ghost"
+              onClick={(event) => {
+                event.preventDefault()
+                scrollToSection('plantillas')
+              }}
+            >
+              Ver plantillas
+            </a>
           </motion.div>
 
           <motion.ul

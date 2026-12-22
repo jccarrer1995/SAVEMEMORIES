@@ -1,16 +1,16 @@
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, MotionConfig } from 'framer-motion'
+import { Music } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { InvitationProjectProvider } from '../../../core/context/InvitationProjectProvider.jsx'
 import { getDefaultGuestInvite, getGuestInviteFromSearch } from '../../../core/utils/guestInvite.js'
 import { useInvitationMusic } from '../../boda/hooks/useInvitationMusic.js'
 import { BabyShowerLanding } from '../BabyShowerLanding.jsx'
-import { EnvelopeScene } from '../components/EnvelopeScene.jsx'
-import { MusicToggle } from '../components/MusicToggle.jsx'
+import { MoonIntro } from '../components/MoonIntro.jsx'
 import '../styles/baby-shower.css'
 
 const FONT_HREF =
-  'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@300;400;500&family=Quicksand:wght@400;500;600&display=swap'
+  'https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;500;600;700&display=swap'
 
 /**
  * @param {{
@@ -34,9 +34,6 @@ export function BabyShowerInvitationView({ project, guestInvite, allowQueryParam
 
   useEffect(() => {
     document.title = project.title
-    const prevOverflow = document.body.style.overflow
-    if (!opened) document.body.style.overflow = 'hidden'
-
     if (!document.getElementById('baby-shower-fonts')) {
       const link = document.createElement('link')
       link.id = 'baby-shower-fonts'
@@ -44,60 +41,56 @@ export function BabyShowerInvitationView({ project, guestInvite, allowQueryParam
       link.href = FONT_HREF
       document.head.appendChild(link)
     }
-
-    return () => {
-      document.body.style.overflow = prevOverflow
-      document.title = project.title
-    }
-  }, [opened, project.title])
+  }, [project.title])
 
   useEffect(() => {
-    if (opened) document.body.style.overflow = ''
+    if (opened) return undefined
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = prev
+    }
   }, [opened])
+
+  function handleOpened() {
+    window.scrollTo(0, 0)
+    setOpened(true)
+  }
 
   return (
     <InvitationProjectProvider project={project}>
-      <div className="bs-site relative min-h-[100dvh] bg-[#ede8f0] md:flex md:justify-center">
-        <audio
-          ref={audioRef}
-          src={resolvedSrc}
-          loop
-          playsInline
-          preload="auto"
-          className="hidden"
-          aria-hidden
-        />
-        <div className="relative mx-auto min-h-[100dvh] w-full max-w-[430px] overflow-x-hidden bg-[#faf7fb] shadow-[0_0_40px_rgba(120,90,140,0.18)]">
-          <AnimatePresence mode="wait">
+      <MotionConfig reducedMotion="user">
+        <div className="bb-site">
+          <audio ref={audioRef} src={resolvedSrc} loop playsInline preload="auto" className="hidden" aria-hidden />
+
+          <AnimatePresence>
             {!opened ? (
-              <motion.div
-                key="envelope"
-                className="fixed inset-y-0 left-1/2 z-30 w-full max-w-[430px] -translate-x-1/2"
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.7 }}
-              >
-                <EnvelopeScene
-                  onOpenStart={playMusic}
-                  onOpened={() => {
-                    setOpened(true)
-                    window.scrollTo(0, 0)
-                  }}
-                />
+              <motion.div key="intro" className="bb-intro-layer" exit={{ opacity: 0 }} transition={{ duration: 0.7 }}>
+                <MoonIntro grupoInvitados={invite.nombre} onOpening={() => void playMusic()} onOpen={handleOpened} />
               </motion.div>
-            ) : (
-              <motion.div
-                key="landing"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.85 }}
-              >
-                <BabyShowerLanding grupoInvitados={invite.nombre} cupos={invite.cupos} />
-              </motion.div>
-            )}
+            ) : null}
           </AnimatePresence>
+
+          {opened ? (
+            <>
+              <BabyShowerLanding
+                grupoInvitados={invite.nombre}
+                cupos={invite.cupos}
+                linkCode={invite.linkCode}
+                mesa={invite.mesa}
+              />
+              <button
+                type="button"
+                onClick={toggleMusic}
+                className={`bb-music ${musicPlaying ? 'is-playing' : ''}`}
+                aria-label={musicPlaying ? 'Pausar música' : 'Reproducir música'}
+              >
+                <Music size={20} aria-hidden="true" />
+              </button>
+            </>
+          ) : null}
         </div>
-        <MusicToggle playing={musicPlaying} onToggle={toggleMusic} />
-      </div>
+      </MotionConfig>
     </InvitationProjectProvider>
   )
 }

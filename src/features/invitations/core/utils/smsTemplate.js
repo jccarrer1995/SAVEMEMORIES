@@ -66,6 +66,25 @@ ${nombre} y familia ✨`
 }
 
 /**
+ * @param {{ novio?: string, novia?: string }} names `novio` es el bebé y `novia` la mamá.
+ */
+export function buildBabyShowerSmsTemplate({ novio = '', novia = '' } = {}) {
+  const bebe = novio.trim() || 'nuestro bebé'
+
+  return `¡Hola! 🧸🎈
+
+¡${bebe} viene en camino! Queremos celebrarlo con las personas que más queremos, y tú eres una de ellas.
+
+En tu invitación encontrarás todos los detalles y podrás confirmar tu asistencia:
+${SMS_TEMPLATE_LINK_TOKEN}
+
+Te pedimos confirmar pronto para reservar tu lugar.
+
+Con cariño,
+${novia.trim() || 'La familia'} 🌙`
+}
+
+/**
  * @param {import('../../../admin/types/projectRecord.js').ProjectRecord | { smsTemplate?: string, templateId?: string, content?: Record<string, unknown> }} project
  */
 export function getProjectSmsTemplate(project) {
@@ -78,6 +97,9 @@ export function getProjectSmsTemplate(project) {
   }
   if (project.templateId === 'xv') {
     return buildXvSmsTemplate({ novia: asText(content.novia) })
+  }
+  if (project.templateId === 'babyshower') {
+    return buildBabyShowerSmsTemplate({ novio: asText(content.novio), novia: asText(content.novia) })
   }
   return buildDefaultSmsTemplate({
     novio: asText(content.novio),

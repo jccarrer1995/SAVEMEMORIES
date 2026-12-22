@@ -17,6 +17,7 @@ export function getTemplateFormFeatures(templateId) {
     singlePerson: false,
     showPadres: true,
     showDressCode: true,
+    showPaleta: false,
     showNinos: true,
     showCeremonia: false,
     regalosLabel: 'Regalos',
@@ -36,6 +37,20 @@ export function getTemplateFormFeatures(templateId) {
       showNinos: false,
       regalosLabel: 'Traer (una cosa por línea: snacks, bebidas…)',
       editableCronograma: true,
+    }
+  }
+
+  if (templateId === 'babyshower') {
+    return {
+      ...base,
+      showDressCode: false,
+      showPaleta: true,
+      editableCronograma: true,
+      regalosLabel: 'Regalos (p. ej. pañales, sobres)',
+      padresNovioLabel: 'Familia materna (una línea por persona)',
+      padresNoviaLabel: 'Familia paterna (una línea por persona)',
+      cronogramaLabel: 'Plan del día (una línea por momento: hora - actividad)',
+      cronogramaPlaceholder: '15:00 - Bienvenida\n16:00 - Juegos\n17:00 - Regalos',
     }
   }
 

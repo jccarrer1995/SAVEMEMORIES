@@ -5,8 +5,8 @@ export function createDefaultBabyShowerContent() {
     novio: 'Emma',
     novia: 'Ana',
     iniciales: 'E',
-    fechaLabel: 'Domingo 15 de marzo, 2026',
-    fechaIso: '2026-03-15T15:00:00-05:00',
+    fechaLabel: 'Domingo 18 de abril, 2027',
+    fechaIso: '2027-04-18T15:00:00-05:00',
     cita: 'Un nuevo milagro está por llegar y queremos compartir esta alegría contigo.',
     padres: {
       novio: ['María González', 'Carlos González'],
@@ -20,10 +20,10 @@ export function createDefaultBabyShowerContent() {
       mapsUrl: 'https://maps.google.com',
     },
     cronograma: [
-      { id: 'bienvenida', hora: '15:00 hrs', label: 'BIENVENIDA', icon: 'people' },
-      { id: 'juegos', hora: '16:00 hrs', label: 'JUEGOS', icon: 'glasses' },
-      { id: 'regalos', hora: '17:00 hrs', label: 'REGALOS', icon: 'gift' },
-      { id: 'pastel', hora: '18:00 hrs', label: 'PASTEL', icon: 'music' },
+      { id: 'bienvenida', hora: '15:00', label: 'Bienvenida', icon: 'people' },
+      { id: 'juegos', hora: '16:00', label: 'Juegos', icon: 'glasses' },
+      { id: 'regalos', hora: '17:00', label: 'Regalos', icon: 'gift' },
+      { id: 'pastel', hora: '18:00', label: 'Pastel', icon: 'cake' },
     ],
     regalos: {
       texto:
@@ -38,10 +38,8 @@ export function createDefaultBabyShowerContent() {
       nombre: 'Invitado demo',
       cupos: 2,
     },
-    fotos: {
-      hero: publicUrl('/baby-shower/hero.jpg'),
-      galeria: [publicUrl('/baby-shower/gallery-1.jpg'), publicUrl('/baby-shower/gallery-2.jpg')],
-    },
+    // Opcionales: sin fotos la plantilla se muestra solo con sus ilustraciones.
+    fotos: { hero: '', galeria: [] },
     musicaSrc: publicUrl('/baby-shower/baby-shower.mp3'),
   }
 }

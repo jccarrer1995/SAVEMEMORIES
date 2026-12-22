@@ -1,35 +1,158 @@
+import { motion } from 'framer-motion'
+import { useEffect, useMemo, useState } from 'react'
+import { normalizeMesa } from '../../../../../shared/utils/normalizeMesa.js'
 import { useInvitationProject } from '../../../core/hooks/useInvitationProject.js'
-import { FadeInOnScroll } from '../../boda/components/FadeInOnScroll.jsx'
-import { RsvpForm } from '../../boda/components/RsvpForm.jsx'
-import { BabyDecor } from '../components/BabyDecor.jsx'
+import { fetchGuestRsvpState } from '../../boda/services/saveRsvp.js'
+import { isAttendanceConfirmed } from '../../boda/utils/rsvpConfirmation.js'
+import { BabyRsvpForm } from '../components/BabyRsvpForm.jsx'
+import { Confetti, Reveal } from '../components/Effects.jsx'
+import { EASE } from '../utils/motion.js'
+import { BearBalloon, CloudBank } from '../components/Illustrations.jsx'
 
-/**
- * @param {{ grupoInvitados: string, cupos: number }} props
- */
-export function RsvpSection({ grupoInvitados, cupos }) {
+/** Pase de abordar del globo. @param {{ invitados: string, cupos: number, mesa?: string }} props */
+function BoardingPass({ invitados, cupos, mesa }) {
   const project = useInvitationProject()
+  const facts = [
+    { label: 'Fecha', value: project.fechaLabel, wide: true },
+    { label: 'Hora', value: project.recepcion?.hora },
+    { label: 'Asientos', value: String(cupos) },
+    { label: 'Mesa', value: mesa },
+    { label: 'Destino', value: project.recepcion?.lugar, wide: true },
+  ].filter((fact) => fact.value)
 
   return (
-    <section className="bs-cream relative overflow-hidden px-6 pb-24 pt-10 text-center">
-      <BabyDecor className="pointer-events-none absolute -right-4 top-0 w-28 text-[#d4c4e8]" />
-      <FadeInOnScroll>
-        <BabyDecor className="mx-auto w-48 text-[#c9b8dc]" variant="divider" />
-        <h2 className="bs-serif mt-4 text-[32px] text-[#9a88aa]">Detalle</h2>
-        <p className="mx-auto mt-4 max-w-sm text-[13px] leading-relaxed text-[#7a6888]">{project.noNinos}</p>
-      </FadeInOnScroll>
-
-      <FadeInOnScroll delay={0.1} className="mt-10">
-        <div className="bs-card relative mx-auto max-w-sm rounded-2xl px-5 py-8">
-          <BabyDecor className="mx-auto mb-3 w-28 text-[#c9b8dc]" variant="divider" />
-          <p className="text-[13px] text-[#5c4a6a]">
-            Pase reservado para: {grupoInvitados} ({cupos} {cupos === 1 ? 'persona' : 'personas'})
-          </p>
-          <h3 className="bs-serif mt-4 text-[26px] text-[#5c4a6a]">Confirma tu asistencia</h3>
-          <div className="mt-5">
-            <RsvpForm grupoInvitados={grupoInvitados} cupos={cupos} />
-          </div>
+    <motion.div
+      className="bb-pass"
+      initial={{ opacity: 0, y: 80, rotate: -5 }}
+      animate={{ opacity: 1, y: 0, rotate: 0 }}
+      transition={{ type: 'spring', stiffness: 90, damping: 12 }}
+    >
+      <div className="bb-pass-head">
+        <div>
+          <p>Pase de abordar</p>
+          <strong>{project.novio}</strong>
         </div>
-      </FadeInOnScroll>
+        <BearBalloon />
+      </div>
+      <div className="bb-pass-body">
+        <p className="bb-pass-label">Pasajeros</p>
+        <p className="bb-pass-name">{invitados}</p>
+        <dl>
+          {facts.map((fact) => (
+            <div key={fact.label} className={fact.wide ? 'is-wide' : undefined}>
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <p className="bb-pass-foot">¡Nos vemos a bordo! Muestra este pase al llegar.</p>
+    </motion.div>
+  )
+}
+
+/** @param {{ invitados: string, cupos: number }} props */
+function DeclineNote({ invitados, cupos }) {
+  return (
+    <motion.div
+      className="bb-card"
+      initial={{ opacity: 0, y: 30 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.9, ease: EASE }}
+    >
+      <h3 className="bb-title bb-title--sm">Gracias por avisar</h3>
+      <p className="bb-lead">
+        {invitados}, {cupos === 1 ? 'te vamos a extrañar' : 'los vamos a extrañar'}. Tu cariño nos llega igual.
+      </p>
+    </motion.div>
+  )
+}
+
+/**
+ * @param {{ grupoInvitados: string, cupos: number, linkCode?: string, mesa?: string }} props
+ */
+export function RsvpSection({ grupoInvitados, cupos, linkCode, mesa }) {
+  const project = useInvitationProject()
+  const mesaAsignada = useMemo(
+    () => normalizeMesa(mesa) ?? normalizeMesa(project.mesaAsignada),
+    [mesa, project.mesaAsignada],
+  )
+  const [state, setState] = useState(
+    /** @type {{ kind: 'loading' | 'none' | 'confirmed' | 'declined', nombres?: string, mesa?: string }} */ ({
+      kind: 'loading',
+    }),
+  )
+  const [celebrate, setCelebrate] = useState(false)
+
+  useEffect(() => {
+    let cancelled = false
+    fetchGuestRsvpState(project.id, { grupoInvitados, linkCode })
+      .then((result) => {
+        if (cancelled) return
+        if (result.kind === 'confirmed') {
+          setState({
+            kind: 'confirmed',
+            nombres: result.data.nombres,
+            mesa: mesaAsignada ?? normalizeMesa(result.data.mesaAsignada),
+          })
+        } else if (result.kind === 'declined') {
+          setState({ kind: 'declined', nombres: result.data.nombres })
+        } else {
+          setState({ kind: 'none' })
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setState({ kind: 'none' })
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [project.id, grupoInvitados, linkCode, mesaAsignada])
+
+  function handleConfirmed({ confirmacion, nombres }) {
+    if (isAttendanceConfirmed(confirmacion)) {
+      setState({ kind: 'confirmed', nombres, mesa: mesaAsignada })
+      setCelebrate(true)
+      return
+    }
+    setState({ kind: 'declined', nombres })
+  }
+
+  const confirmed = state.kind === 'confirmed'
+
+  return (
+    <section id="bb-rsvp" className="bb-section bb-rsvp">
+      <CloudBank className="bb-top-clouds" color="#fff8ea" />
+      <Reveal>
+        <h2 className="bb-title">{confirmed ? '¡Todo listo para volar!' : 'Hay lugar para ti'}</h2>
+        {confirmed ? null : (
+          <p className="bb-lead">
+            Guardamos <strong>{cupos}</strong> {cupos === 1 ? 'asiento' : 'asientos'} en el globo para{' '}
+            <strong>{grupoInvitados}</strong>.
+          </p>
+        )}
+      </Reveal>
+
+      <div className="bb-rsvp-body">
+        {state.kind === 'loading' ? (
+          <p className="bb-lead">Cargando…</p>
+        ) : confirmed ? (
+          <BoardingPass invitados={state.nombres || grupoInvitados} cupos={cupos} mesa={state.mesa} />
+        ) : state.kind === 'declined' ? (
+          <DeclineNote invitados={state.nombres || grupoInvitados} cupos={cupos} />
+        ) : (
+          <Reveal className="bb-card bb-card--form">
+            <BabyRsvpForm
+              grupoInvitados={grupoInvitados}
+              cupos={cupos}
+              linkCode={linkCode}
+              mesaAsignada={mesaAsignada}
+              onConfirmed={handleConfirmed}
+            />
+          </Reveal>
+        )}
+        {celebrate ? <Confetti count={44} spread={260} /> : null}
+      </div>
     </section>
   )
 }

@@ -57,7 +57,7 @@ export const TEMPLATES = [
   {
     id: 'baby',
     name: 'Baby shower',
-    description: 'Tonos pasteles, sobre animado y confirmación de asistencia.',
+    description: 'Un osito en la luna, globos que se revientan, tendedero de ropita y pase de abordar.',
     demoPath: '/demo/baby-shower',
     available: true,
   },

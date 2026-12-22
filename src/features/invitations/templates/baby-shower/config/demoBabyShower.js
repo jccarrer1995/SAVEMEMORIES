@@ -14,8 +14,7 @@ const BEAR_CAKE = '1760172551485-cea07abc5634'
 
 const content = {
   ...createDefaultBabyShowerContent(),
-  fechaLabel: 'Domingo 18 de abril, 2027',
-  fechaIso: '2027-04-18T15:00:00-05:00',
+  invitadosPorDefecto: { nombre: 'Familia Andrade', cupos: 2 },
   fotos: {
     // Solo el osito: más abajo el pastel lleva escrito otro nombre.
     hero: unsplash(BEAR_CAKE, 'rect=1040,0,2140,4630&w=1000'),

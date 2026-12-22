@@ -202,7 +202,7 @@ export function ClientResponsesPanel({ projectId, projectTitle }) {
 
       <PanelMessageDialog
         open={Boolean(messageViewRow)}
-        title="Mensaje para los novios"
+        title="Mensaje del invitado"
         subtitle={
           messageViewRow
             ? `${asText(messageViewRow.grupoInvitados, 'Invitados')} · ${asText(messageViewRow.nombres, '—')}`

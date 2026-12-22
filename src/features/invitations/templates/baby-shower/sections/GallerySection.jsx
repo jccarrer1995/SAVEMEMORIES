@@ -1,20 +1,24 @@
 import { useInvitationProject } from '../../../core/hooks/useInvitationProject.js'
-import { FadeInOnScroll } from '../../boda/components/FadeInOnScroll.jsx'
+import { Reveal } from '../components/Effects.jsx'
+import { getBabyPhotos } from '../utils/babyContent.js'
 
 export function GallerySection() {
   const project = useInvitationProject()
+  const { galeria } = getBabyPhotos(project.fotos)
+  if (galeria.length === 0) return null
 
   return (
-    <section className="bs-cream space-y-4 px-5 py-8">
-      {project.fotos.galeria.map((src, index) => (
-        <FadeInOnScroll key={src} delay={index * 0.08}>
-          <img
-            src={src}
-            alt={`Recuerdo ${project.novio} ${index + 1}`}
-            className="aspect-[4/5] w-full rounded-2xl object-cover shadow-[0_10px_28px_rgba(120,90,140,0.12)]"
-          />
-        </FadeInOnScroll>
-      ))}
+    <section className="bb-section bb-gallery">
+      <Reveal>
+        <h2 className="bb-title">Momentos tiernos</h2>
+      </Reveal>
+      <div className="bb-polaroids">
+        {galeria.map((src, index) => (
+          <Reveal key={src} delay={(index % 2) * 0.12} className="bb-polaroid">
+            <img src={src} alt={`Foto ${index + 1} de ${project.novio}`} loading="lazy" decoding="async" />
+          </Reveal>
+        ))}
+      </div>
     </section>
   )
 }

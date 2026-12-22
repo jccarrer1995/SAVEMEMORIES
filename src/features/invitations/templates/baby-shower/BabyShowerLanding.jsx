@@ -1,31 +1,33 @@
-import { useInvitationProject } from '../../core/hooks/useInvitationProject.js'
+import { CountdownSection } from './sections/CountdownSection.jsx'
+import { DetailsSection } from './sections/DetailsSection.jsx'
+import { FamilySection } from './sections/FamilySection.jsx'
+import { FooterSection } from './sections/FooterSection.jsx'
 import { GallerySection } from './sections/GallerySection.jsx'
-import { GiftsSection } from './sections/GiftsSection.jsx'
 import { HeroSection } from './sections/HeroSection.jsx'
-import { QuoteAndFamilySection } from './sections/QuoteAndFamilySection.jsx'
+import { MessageSection } from './sections/MessageSection.jsx'
+import { PlanSection } from './sections/PlanSection.jsx'
+import { PopSection } from './sections/PopSection.jsx'
 import { RsvpSection } from './sections/RsvpSection.jsx'
-import { SaveTheDateSection } from './sections/SaveTheDateSection.jsx'
-import { ThemeSection } from './sections/ThemeSection.jsx'
-import { TimelineSection } from './sections/TimelineSection.jsx'
 import { VenueSection } from './sections/VenueSection.jsx'
 
 /**
- * @param {{ grupoInvitados: string, cupos: number }} props
+ * El recorrido va del amanecer a la noche: abre con la luna y cierra con ella.
+ * @param {{ grupoInvitados: string, cupos: number, linkCode?: string, mesa?: string }} props
  */
-export function BabyShowerLanding({ grupoInvitados, cupos }) {
-  const project = useInvitationProject()
-
+export function BabyShowerLanding({ grupoInvitados, cupos, linkCode, mesa }) {
   return (
-    <div className="bs-cream min-h-[100dvh]">
+    <main>
       <HeroSection />
-      <SaveTheDateSection />
-      <QuoteAndFamilySection />
+      <MessageSection />
+      <CountdownSection />
+      <PopSection />
+      <VenueSection />
+      <PlanSection />
       <GallerySection />
-      <VenueSection venue={project.recepcion} />
-      <TimelineSection />
-      <GiftsSection />
-      <ThemeSection />
-      <RsvpSection grupoInvitados={grupoInvitados} cupos={cupos} />
-    </div>
+      <DetailsSection />
+      <FamilySection />
+      <RsvpSection grupoInvitados={grupoInvitados} cupos={cupos} linkCode={linkCode} mesa={mesa} />
+      <FooterSection />
+    </main>
   )
 }

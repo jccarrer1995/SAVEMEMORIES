@@ -1,6 +1,6 @@
 /**
  * Pieza que acompaña al teléfono en la vitrina de plantillas: evoca la apertura
- * de cada invitación (sobre, puertas de salón o pase VIP). Decorativa.
+ * de cada invitación (sobre, puertas de salón, pase VIP o noche con luna). Decorativa.
  * @param {{ templateId: string }} props
  */
 export function TemplateKeepsake({ templateId }) {
@@ -71,15 +71,47 @@ function BodaEnvelope() {
   )
 }
 
-function BabyEnvelope() {
+/** Noche con luna y la estrella que se jala para abrir. */
+function MoonNight() {
   return (
-    <Envelope id="ks-baby" light="#dccfec" base="#c3b0da" dark="#6d5590">
-      <Seal id="ks-baby-seal" cy={150} light="#fbe3ee" base="#e8b4cf" dark="#c088ab">
-        <text x="100" y="159" textAnchor="middle" fontSize="25">
-          🍼
-        </text>
-      </Seal>
-    </Envelope>
+    <>
+      <defs>
+        <linearGradient id="ks-baby" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#1f2850" />
+          <stop offset="1" stopColor="#5a6296" />
+        </linearGradient>
+        <clipPath id="ks-baby-clip">
+          <rect width="200" height="270" rx="7" />
+        </clipPath>
+      </defs>
+      <g clipPath="url(#ks-baby-clip)">
+        <rect width="200" height="270" fill="url(#ks-baby)" />
+        <g fill="#fff3cf">
+          {[[70, 24], [188, 60], [62, 120], [96, 176], [182, 176], [120, 20], [60, 190]].map(([x, y]) => (
+            <circle key={`${x}-${y}`} cx={x} cy={y} r="1.6" />
+          ))}
+        </g>
+        <path d="M122 46A47 47 0 1 0 149 107A35 35 0 1 1 122 46Z" fill="#f8dc93" />
+        <path d="M164 0v112" stroke="#fff8ea" strokeOpacity="0.6" strokeWidth="1.5" />
+        <path
+          d="m164 113 6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2Z"
+          fill="#f8dc93"
+          stroke="#f8dc93"
+          strokeWidth="4"
+          strokeLinejoin="round"
+        />
+        <g fill="#4a5688">
+          {[[20, 250, 34], [72, 238, 38], [128, 250, 34], [182, 236, 40]].map(([x, y, r]) => (
+            <circle key={x} cx={x} cy={y} r={r} />
+          ))}
+        </g>
+        <g fill="#fff8ea">
+          {[[0, 274, 34], [50, 268, 32], [100, 276, 36], [152, 266, 33], [200, 274, 34]].map(([x, y, r]) => (
+            <circle key={x} cx={x} cy={y} r={r} />
+          ))}
+        </g>
+      </g>
+    </>
   )
 }
 
@@ -151,5 +183,5 @@ const PIECES = {
   boda: BodaEnvelope,
   xv: PalaceDoors,
   despedida: VipPass,
-  baby: BabyEnvelope,
+  baby: MoonNight,
 }

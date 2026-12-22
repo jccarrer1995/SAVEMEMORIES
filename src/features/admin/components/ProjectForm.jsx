@@ -361,6 +361,28 @@ export function ProjectForm({ initialValues, isNew, onSubmit }) {
           </label>
           </>
           ) : null}
+          {features.showPaleta ? (
+            <>
+              <label className="panel-field">
+                <span>Vestimenta</span>
+                <input
+                  type="text"
+                  value={values.dressCodeEstilo}
+                  placeholder="Tonos pasteles"
+                  onChange={(e) => updateField('dressCodeEstilo', e.target.value)}
+                />
+              </label>
+              <label className="panel-field panel-field--wide">
+                <span>Colores sugeridos (separados por coma)</span>
+                <input
+                  type="text"
+                  value={values.dressCodeDetalle}
+                  placeholder="Rosa, menta, lavanda"
+                  onChange={(e) => updateField('dressCodeDetalle', e.target.value)}
+                />
+              </label>
+            </>
+          ) : null}
           {features.showNinos ? (
             <label className="panel-field panel-field--wide">
               <span>Política niños</span>

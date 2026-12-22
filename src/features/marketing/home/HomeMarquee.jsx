@@ -1,4 +1,4 @@
-const ITEMS = ['Bodas', 'Save the date', 'XV años', 'Confirmación RSVP', 'Baby shower', 'Mesas y cupos', 'Música y mapa']
+const ITEMS = ['Bodas', 'Save the date', 'XV años', 'Confirmación RSVP', 'Baby shower', 'Halloween', 'Mesas y cupos', 'Música y mapa']
 
 export function HomeMarquee() {
   const row = [...ITEMS, ...ITEMS]

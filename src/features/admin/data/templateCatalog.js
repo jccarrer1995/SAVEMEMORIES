@@ -120,6 +120,27 @@ const CATALOG_DETAILS = {
     ],
     highlights: ['Plan editable', 'Playlist', 'Confetti', 'Qué traer', 'RSVP'],
   },
+  'teen-halloween': {
+    tagline: 'Ilustrada · casa embrujada',
+    description:
+      'El invitado golpea la puerta de una mansión y la recorre: retratos que lo miran, un cuarto a oscuras con linterna y un caldero que inventa disfraces.',
+    cover: { src: publicUrl('/home/plantilla-teen-halloween.webp'), alt: 'Calabaza tallada entre velas' },
+    palette: ['#0d1a1b', '#ef7a26', '#f6ecd0', '#b8e64c', '#a3221c'],
+    demoPath: '/demo/teen-halloween',
+    sections: [
+      'Mansión que se abre a golpes',
+      'Portada con calabaza que ríe',
+      'Retratos que siguen con la mirada',
+      'Cuenta regresiva en lápidas',
+      'Cuarto oscuro con linterna',
+      'Caldero de disfraces',
+      'Programa con araña',
+      'Lugar con mapa y reglas',
+      'Galería (opcional)',
+      'Pacto con boleto al más allá',
+    ],
+    highlights: ['Puerta interactiva', 'Linterna', 'Disfraces', 'Efectos de sonido', 'RSVP'],
+  },
 }
 
 /** @type {TemplateCatalogItem[]} */

@@ -8,6 +8,7 @@ import { asText } from '../../../shared/utils/asText.js'
 import { createDefaultBabyShowerContent } from '../data/defaultBabyShowerContent.js'
 import { createDefaultBodaContent } from '../data/defaultBodaContent.js'
 import { createDefaultDespedidaContent } from '../data/defaultDespedidaContent.js'
+import { createDefaultHalloweenContent } from '../data/defaultHalloweenContent.js'
 import { createDefaultXvContent } from '../data/defaultXvContent.js'
 import { getTemplateFormFeatures } from '../data/templateOptions.js'
 import { cronogramaToText, textToCronograma } from '../utils/cronogramaText.js'
@@ -137,6 +138,7 @@ export function projectToFormValues(project) {
 function getDefaultContentForTemplate(templateId) {
   if (templateId === 'babyshower') return createDefaultBabyShowerContent()
   if (templateId === 'despedida') return createDefaultDespedidaContent()
+  if (templateId === 'teen-halloween') return createDefaultHalloweenContent()
   if (templateId === 'xv') return createDefaultXvContent()
   return createDefaultBodaContent()
 }

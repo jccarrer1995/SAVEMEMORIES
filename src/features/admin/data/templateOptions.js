@@ -6,6 +6,7 @@ export const TEMPLATE_OPTIONS = [
   { id: 'xv', label: 'Quinceañera Elegante', available: true },
   { id: 'babyshower', label: 'Baby shower', available: true },
   { id: 'despedida', label: 'Despedida de soltera Juvenil', available: true },
+  { id: 'teen-halloween', label: 'Teen halloween', available: true },
 ]
 
 /**
@@ -18,6 +19,10 @@ export function getTemplateFormFeatures(templateId) {
     showPadres: true,
     showDressCode: true,
     showPaleta: false,
+    paletaEstiloPlaceholder: 'Tonos pasteles',
+    paletaDetalleLabel: 'Colores sugeridos (separados por coma)',
+    paletaDetallePlaceholder: 'Rosa, menta, lavanda',
+    musicaLabel: 'Música (URL)',
     showNinos: true,
     showCeremonia: false,
     regalosLabel: 'Regalos',
@@ -51,6 +56,23 @@ export function getTemplateFormFeatures(templateId) {
       padresNoviaLabel: 'Familia paterna (una línea por persona)',
       cronogramaLabel: 'Plan del día (una línea por momento: hora - actividad)',
       cronogramaPlaceholder: '15:00 - Bienvenida\n16:00 - Juegos\n17:00 - Regalos',
+    }
+  }
+
+  if (templateId === 'teen-halloween') {
+    return {
+      ...base,
+      showPadres: false,
+      showDressCode: false,
+      showPaleta: true,
+      showNinos: false,
+      editableCronograma: true,
+      paletaEstiloPlaceholder: 'Disfraz obligatorio',
+      paletaDetalleLabel: 'Detalle del disfraz (premio, tema…)',
+      paletaDetallePlaceholder: 'Hay premio para el mejor disfraz',
+      musicaLabel: 'Música (URL). Vacía: suena el vals embrujado incluido',
+      regalosLabel: 'Reglas de la fiesta (una por línea)',
+      cronogramaPlaceholder: '20:00 - Se abren las puertas\n21:00 - Desfile de disfraces\n23:00 - Baile',
     }
   }
 
@@ -92,6 +114,14 @@ export function getProjectFieldLabels(templateId) {
       novio: '',
       novia: 'Nombre de la novia',
       coupleSection: 'Persona',
+    }
+  }
+
+  if (templateId === 'teen-halloween') {
+    return {
+      novio: 'Nombre de la fiesta',
+      novia: 'Quién invita',
+      coupleSection: 'Fiesta y fecha',
     }
   }
 

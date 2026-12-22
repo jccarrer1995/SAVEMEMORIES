@@ -61,6 +61,13 @@ export const TEMPLATES = [
     demoPath: '/demo/baby-shower',
     available: true,
   },
+  {
+    id: 'teen-halloween',
+    name: 'Teen halloween',
+    description: 'Una mansión que se abre a golpes, retratos que te miran, linterna y caldero de disfraces.',
+    demoPath: '/demo/teen-halloween',
+    available: true,
+  },
 ]
 
 export const PROCESS_STEPS = [
@@ -90,7 +97,7 @@ export const FAQ_ITEMS = [
   {
     question: '¿Puedo ver una demo antes de contratar?',
     answer:
-      'Sí. Tenemos demos en vivo de boda, quinceañera, despedida de soltera y baby shower para que explores la experiencia completa del invitado.',
+      'Sí. Tenemos demos en vivo de boda, quinceañera, despedida de soltera, baby shower y Halloween para que explores la experiencia completa del invitado.',
   },
   {
     question: '¿Los invitados necesitan crear cuenta?',

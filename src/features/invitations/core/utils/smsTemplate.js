@@ -85,6 +85,21 @@ ${novia.trim() || 'La familia'} 🌙`
 }
 
 /**
+ * @param {{ novio?: string, novia?: string }} names `novio` es la fiesta y `novia` quien invita.
+ */
+export function buildHalloweenSmsTemplate({ novio = '', novia = '' } = {}) {
+  return `🎃 Alguien dejó esto en tu puerta… 🦇
+
+Estás invitado a ${novio.trim() || 'nuestra fiesta de Halloween'}. Golpea tres veces para entrar, si te atreves:
+${SMS_TEMPLATE_LINK_TOKEN}
+
+Adentro está todo lo que necesitas saber. Confirma antes de que se apaguen las velas 🕯️
+
+Te espera,
+${novia.trim() || 'Alguien que ya conoces'} 👻`
+}
+
+/**
  * @param {import('../../../admin/types/projectRecord.js').ProjectRecord | { smsTemplate?: string, templateId?: string, content?: Record<string, unknown> }} project
  */
 export function getProjectSmsTemplate(project) {
@@ -100,6 +115,9 @@ export function getProjectSmsTemplate(project) {
   }
   if (project.templateId === 'babyshower') {
     return buildBabyShowerSmsTemplate({ novio: asText(content.novio), novia: asText(content.novia) })
+  }
+  if (project.templateId === 'teen-halloween') {
+    return buildHalloweenSmsTemplate({ novio: asText(content.novio), novia: asText(content.novia) })
   }
   return buildDefaultSmsTemplate({
     novio: asText(content.novio),

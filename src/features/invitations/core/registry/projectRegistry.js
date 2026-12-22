@@ -1,6 +1,7 @@
 import { demoBabyShowerProject } from '../../templates/baby-shower/config/demoBabyShower.js'
 import { demoBodaProject } from '../../templates/boda/config/demoBoda.js'
 import { demoDespedidaProject } from '../../templates/despedida/config/demoDespedida.js'
+import { demoHalloweenProject } from '../../templates/teen-halloween/config/demoHalloween.js'
 import { demoXvProject } from '../../templates/xv/config/demoXv.js'
 
 /** @type {Record<string, import('../types/invitationProject.js').RegisteredProject>} */
@@ -20,6 +21,10 @@ const PROJECTS = {
   [demoXvProject.id]: {
     templateId: demoXvProject.templateId,
     config: demoXvProject,
+  },
+  [demoHalloweenProject.id]: {
+    templateId: demoHalloweenProject.templateId,
+    config: demoHalloweenProject,
   },
 }
 

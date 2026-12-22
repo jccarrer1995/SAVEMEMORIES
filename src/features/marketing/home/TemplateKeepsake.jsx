@@ -1,6 +1,6 @@
 /**
  * Pieza que acompaña al teléfono en la vitrina de plantillas: evoca la apertura
- * de cada invitación (sobre, puertas de salón, pase VIP o noche con luna). Decorativa.
+ * de cada invitación (sobre, puertas de salón, pase VIP, noche con luna o puerta embrujada). Decorativa.
  * @param {{ templateId: string }} props
  */
 export function TemplateKeepsake({ templateId }) {
@@ -179,9 +179,39 @@ function VipPass() {
   )
 }
 
+/** La puerta de la mansión: entreabierta y con alguien mirando. */
+function HauntedDoor() {
+  return (
+    <>
+      <defs>
+        <linearGradient id="ks-hw" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#12292a" />
+          <stop offset="1" stopColor="#23504c" />
+        </linearGradient>
+      </defs>
+      <rect width="200" height="270" rx="7" fill="url(#ks-hw)" />
+      <path d="M52 270V112a56 56 0 0 1 112 0v158Z" fill="#0a1516" />
+      <path d="M62 270V112a46 46 0 0 1 92 0v158Z" fill="#ffc53d" />
+      <path d="M62 270V112c0-24 18-44 42-46l22 22v182Z" fill="#7d2620" />
+      <path d="M76 84v186M92 72v198M108 74v196" stroke="#57170f" strokeWidth="3" />
+      <circle cx="108" cy="158" r="10" fill="none" stroke="#e8c26a" strokeWidth="4" />
+      <circle cx="108" cy="146" r="5" fill="#e8c26a" />
+      <path d="M126 116h28v60h-28Z" fill="#0a1516" />
+      <g>
+        <circle cx="134" cy="142" r="6" fill="#c8ec5a" />
+        <circle cx="147" cy="142" r="6" fill="#c8ec5a" />
+        <circle cx="136" cy="142" r="2.6" fill="#0a1516" />
+        <circle cx="149" cy="142" r="2.6" fill="#0a1516" />
+      </g>
+      <path d="M150 34c6 6 10 4 14-3l3 5h6l3-5c4 7 8 9 14 3-2 14-12 14-20 22-8-8-18-8-20-22Z" fill="#050909" />
+    </>
+  )
+}
+
 const PIECES = {
   boda: BodaEnvelope,
   xv: PalaceDoors,
   despedida: VipPass,
   baby: MoonNight,
+  'teen-halloween': HauntedDoor,
 }

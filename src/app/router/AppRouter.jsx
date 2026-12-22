@@ -17,6 +17,7 @@ import {
   LegacyBabyShowerPage,
   DemoDespedidaPage,
   DemoXvPage,
+  DemoHalloweenPage,
   LegacyResponsesPage,
   ProjectResponsesPage,
 } from '../../features/invitations/pages/InvitationPage.jsx'
@@ -132,6 +133,7 @@ export function AppRouter() {
       <Route path="/demo/baby-shower" element={<LegacyBabyShowerPage />} />
       <Route path="/demo/despedida" element={<DemoDespedidaPage />} />
       <Route path="/demo/quinceanera" element={<DemoXvPage />} />
+      <Route path="/demo/teen-halloween" element={<DemoHalloweenPage />} />
       <Route path="/respuestas" element={<LegacyResponsesPage />} />
       <Route path="*" element={<InvalidInvitationPage reason="Página no encontrada." />} />
     </Routes>

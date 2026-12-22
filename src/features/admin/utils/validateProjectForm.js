@@ -3,7 +3,14 @@ import { getProjectFieldLabels } from '../data/templateOptions.js'
 /** @typedef {import('../types/projectRecord.js').ProjectFormValues} ProjectFormValues */
 
 /** @type {ReadonlySet<string>} */
-const EVENT_TEMPLATE_IDS = new Set(['boda', 'babyshower', 'despedida', 'xv'])
+const EVENT_TEMPLATE_IDS = new Set(['boda', 'babyshower', 'despedida', 'xv', 'teen-halloween'])
+
+/** @type {Record<string, { novio: string, novia: string }>} */
+const NAME_MESSAGES = {
+  boda: { novio: 'Indica el nombre del novio.', novia: 'Indica el nombre de la novia.' },
+  babyshower: { novio: 'Indica el nombre del bebé.', novia: 'Indica el nombre de la mamita.' },
+  'teen-halloween': { novio: 'Indica el nombre de la fiesta.', novia: 'Indica quién invita.' },
+}
 
 /**
  * @param {string} templateId
@@ -43,10 +50,7 @@ function validateSlug(slug, fieldErrors) {
 function validateEventTemplateFields(values, fieldErrors) {
   if (!EVENT_TEMPLATE_IDS.has(values.templateId)) return
 
-  const isBabyShower = values.templateId === 'babyshower'
-  const coupleMessages = isBabyShower
-    ? { novio: 'Indica el nombre del bebé.', novia: 'Indica el nombre de la mamita.' }
-    : { novio: 'Indica el nombre del novio.', novia: 'Indica el nombre de la novia.' }
+  const coupleMessages = NAME_MESSAGES[values.templateId] ?? NAME_MESSAGES.boda
 
   if (values.templateId === 'xv') {
     if (!values.novia.trim()) fieldErrors.novia = 'Indica el nombre de la quinceañera.'

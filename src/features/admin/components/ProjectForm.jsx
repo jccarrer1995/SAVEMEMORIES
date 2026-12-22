@@ -368,16 +368,16 @@ export function ProjectForm({ initialValues, isNew, onSubmit }) {
                 <input
                   type="text"
                   value={values.dressCodeEstilo}
-                  placeholder="Tonos pasteles"
+                  placeholder={features.paletaEstiloPlaceholder}
                   onChange={(e) => updateField('dressCodeEstilo', e.target.value)}
                 />
               </label>
               <label className="panel-field panel-field--wide">
-                <span>Colores sugeridos (separados por coma)</span>
+                <span>{features.paletaDetalleLabel}</span>
                 <input
                   type="text"
                   value={values.dressCodeDetalle}
-                  placeholder="Rosa, menta, lavanda"
+                  placeholder={features.paletaDetallePlaceholder}
                   onChange={(e) => updateField('dressCodeDetalle', e.target.value)}
                 />
               </label>
@@ -404,7 +404,7 @@ export function ProjectForm({ initialValues, isNew, onSubmit }) {
             <textarea value={values.fotosGaleria} onChange={(e) => updateField('fotosGaleria', e.target.value)} rows={3} />
           </label>
           <label className="panel-field panel-field--wide">
-            <span>Música (URL)</span>
+            <span>{features.musicaLabel}</span>
             <input type="text" value={values.musicaSrc} onChange={(e) => updateField('musicaSrc', e.target.value)} />
           </label>
           <label className="panel-field">

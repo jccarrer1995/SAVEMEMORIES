@@ -1263,9 +1263,18 @@
 
 /* ── Plantillas ─────────────────────────────────────────── */
 .sm-showcase {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 36px 14px;
+  --per-row: 2;
+  --gap: 14px;
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 36px var(--gap);
+}
+
+/* La última fila queda centrada aunque no se complete. */
+.sm-showcase > * {
+  width: calc((100% - var(--gap) * (var(--per-row) - 1)) / var(--per-row));
 }
 
 .sm-showcase-card {
@@ -1683,7 +1692,9 @@
   }
 
   .sm-showcase {
-    gap: 48px 24px;
+    --gap: 24px;
+
+    row-gap: 48px;
   }
 
   .sm-mobile-foot {
@@ -1732,7 +1743,7 @@
 
 @media (min-width: 1024px) {
   .sm-showcase {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    --per-row: 3;
   }
 
   .sm-hero {
@@ -1868,5 +1879,12 @@
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+  }
+}
+
+@media (min-width: 1160px) {
+  .sm-showcase {
+    --per-row: 5;
+    --gap: 20px;
   }
 }

@@ -31,8 +31,6 @@ export const IMAGES = {
   hands: { ...local('/boda/couple-2.jpg'), alt: 'Novios tomados de la mano sobre el césped' },
   quince: { ...unsplash('1763959953068-c10065818b6e'), alt: 'Quinceañera con vestido de gala azul y tiara' },
   quinceNight: { ...unsplash('1763959951338-f9363788d9fa'), alt: 'Quinceañera con vestido de gala por la noche' },
-  bacheloretteDance: { ...unsplash('1495837174058-628aafc7d610'), alt: 'Siluetas de amigas bailando con las manos en alto al atardecer' },
-  babyBear: { ...unsplash('1760172551485-cea07abc5634'), alt: 'Pastel de baby shower con osito y globos' },
   babyCake: { ...unsplash('1768776182433-eff58e44d66d'), alt: 'Pastel rosa de dos pisos con lazo' },
   stationery: { ...unsplash('1633037773384-27d7ac0491e7'), alt: 'Invitación de boda con flores y cinta' },
   stationeryLinen: { ...unsplash('1741893043659-ca8b82a8b637'), alt: 'Papelería de boda sobre tela de lino' },

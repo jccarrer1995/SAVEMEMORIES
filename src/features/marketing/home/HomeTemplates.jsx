@@ -1,13 +1,15 @@
 import { Link } from 'react-router-dom'
 import { TEMPLATES } from '../data/siteContent.js'
-import { ArrowIcon, Photo, Reveal, SplitText } from './HomeMotion.jsx'
-import { IMAGES } from './homeMedia.js'
+import { publicUrl } from '../../invitations/core/utils/publicUrl.js'
+import { ArrowIcon, Reveal, SplitText } from './HomeMotion.jsx'
+import { TemplateKeepsake } from './TemplateKeepsake.jsx'
 
-const TEMPLATE_IMAGES = {
-  boda: IMAGES.palmCouple,
-  xv: IMAGES.quince,
-  despedida: IMAGES.bacheloretteDance,
-  baby: IMAGES.babyBear,
+/** Captura real de la demo de cada plantilla (390 × 844). */
+const TEMPLATE_SCREENS = {
+  boda: publicUrl('/home/plantilla-boda.webp'),
+  xv: publicUrl('/home/plantilla-xv.webp'),
+  despedida: publicUrl('/home/plantilla-despedida.webp'),
+  baby: publicUrl('/home/plantilla-baby.webp'),
 }
 
 export function HomeTemplates() {
@@ -33,40 +35,42 @@ export function HomeTemplates() {
           </Reveal>
         </div>
 
-        <div className="sm-templates">
+        <div className="sm-showcase">
           {TEMPLATES.map((template, index) => {
-            const image = TEMPLATE_IMAGES[template.id] ?? IMAGES.heroCouple
             const content = (
               <>
-                <div className="sm-template-media">
-                  <Photo img={image} sizes="(min-width: 1024px) 30vw, 90vw" />
-                  <span className={`sm-template-badge ${template.available ? 'is-live' : ''}`}>
-                    {template.available ? 'Demo disponible' : 'Próximamente'}
-                  </span>
-                </div>
-                <div className="sm-template-body">
-                  <div className="sm-template-title">
-                    <span className="sm-template-index">0{index + 1}</span>
-                    <h3 className="sm-display">{template.name}</h3>
-                    {template.available ? (
-                      <span className="sm-template-arrow" aria-hidden>
-                        <ArrowIcon />
-                      </span>
-                    ) : null}
+                <div className="sm-showcase-stage">
+                  <TemplateKeepsake templateId={template.id} />
+                  <div className="sm-showcase-phone">
+                    <img
+                      src={TEMPLATE_SCREENS[template.id]}
+                      alt={`Invitación de ${template.name} en un teléfono`}
+                      width="390"
+                      height="844"
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </div>
-                  <p>{template.description}</p>
+                  {template.available ? null : <span className="sm-showcase-soon">Próximamente</span>}
                 </div>
+                <h3 className="sm-display sm-showcase-name">{template.name}</h3>
+                <p className="sm-showcase-text">{template.description}</p>
+                {template.available ? (
+                  <span className="sm-showcase-link" aria-hidden>
+                    Ver demo <ArrowIcon />
+                  </span>
+                ) : null}
               </>
             )
 
             return (
-              <Reveal key={template.id} delay={index * 0.1} className="sm-template-cell">
+              <Reveal key={template.id} delay={index * 0.1}>
                 {template.available && template.demoPath ? (
-                  <Link to={template.demoPath} className="sm-template" aria-label={`Ver demo de ${template.name}`}>
+                  <Link to={template.demoPath} className="sm-showcase-card" aria-label={`Ver demo de ${template.name}`}>
                     {content}
                   </Link>
                 ) : (
-                  <div className="sm-template is-soon">{content}</div>
+                  <div className="sm-showcase-card">{content}</div>
                 )}
               </Reveal>
             )

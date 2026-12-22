@@ -1,0 +1,155 @@
+/**
+ * Pieza que acompaña al teléfono en la vitrina de plantillas: evoca la apertura
+ * de cada invitación (sobre, puertas de salón o pase VIP). Decorativa.
+ * @param {{ templateId: string }} props
+ */
+export function TemplateKeepsake({ templateId }) {
+  const Piece = PIECES[templateId] ?? BodaEnvelope
+  return (
+    <svg className="sm-showcase-keepsake" viewBox="0 0 200 270" aria-hidden focusable="false">
+      <Piece />
+    </svg>
+  )
+}
+
+/**
+ * @param {{ id: string, light: string, base: string, dark: string, children: import('react').ReactNode }} props
+ */
+function Envelope({ id, light, base, dark, children }) {
+  return (
+    <>
+      <defs>
+        <linearGradient id={`${id}-body`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor={light} />
+          <stop offset="1" stopColor={base} />
+        </linearGradient>
+        <linearGradient id={`${id}-flap`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={base} />
+          <stop offset="1" stopColor={light} />
+        </linearGradient>
+      </defs>
+      <rect width="200" height="270" rx="7" fill={`url(#${id}-body)`} />
+      <path d="M0 263 100 158 200 263a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7Z" fill={dark} opacity="0.16" />
+      <path d="M0 10 92 160q8 11 16 0L200 10v7l-92 151q-8 11-16 0L0 17Z" fill={dark} opacity="0.35" />
+      <path d="M0 7a7 7 0 0 1 7-7h186a7 7 0 0 1 7 7L108 156q-8 11-16 0Z" fill={`url(#${id}-flap)`} />
+      <path d="M0 7 92 156q8 11 16 0L200 7" fill="none" stroke="#fff" strokeOpacity="0.35" />
+      {children}
+    </>
+  )
+}
+
+/**
+ * @param {{ id: string, cy: number, light: string, base: string, dark: string, children: import('react').ReactNode }} props
+ */
+function Seal({ id, cy, light, base, dark, children }) {
+  return (
+    <>
+      <defs>
+        <radialGradient id={id} cx="0.35" cy="0.28" r="0.8">
+          <stop offset="0" stopColor={light} />
+          <stop offset="0.5" stopColor={base} />
+          <stop offset="1" stopColor={dark} />
+        </radialGradient>
+      </defs>
+      <circle cx="101" cy={cy + 4} r="29" fill="#000" opacity="0.16" />
+      <circle cx="100" cy={cy} r="29" fill={`url(#${id})`} />
+      <circle cx="100" cy={cy} r="22.5" fill="none" stroke={dark} strokeOpacity="0.55" />
+      {children}
+    </>
+  )
+}
+
+function BodaEnvelope() {
+  return (
+    <Envelope id="ks-boda" light="#a3b18e" base="#8a9a76" dark="#3f4c33">
+      <Seal id="ks-boda-seal" cy={150} light="#f0d48a" base="#d4ad56" dark="#94732c">
+        <text x="100" y="156" textAnchor="middle" fontSize="17" fill="#6b5019" fontFamily="Instrument Serif, serif" fontStyle="italic">
+          V&amp;M
+        </text>
+      </Seal>
+    </Envelope>
+  )
+}
+
+function BabyEnvelope() {
+  return (
+    <Envelope id="ks-baby" light="#dccfec" base="#c3b0da" dark="#6d5590">
+      <Seal id="ks-baby-seal" cy={150} light="#fbe3ee" base="#e8b4cf" dark="#c088ab">
+        <text x="100" y="159" textAnchor="middle" fontSize="25">
+          🍼
+        </text>
+      </Seal>
+    </Envelope>
+  )
+}
+
+function PalaceDoors() {
+  return (
+    <>
+      <defs>
+        <linearGradient id="ks-xv-door" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#2b3d63" />
+          <stop offset="1" stopColor="#131a2b" />
+        </linearGradient>
+      </defs>
+      <rect width="200" height="270" rx="7" fill="url(#ks-xv-door)" />
+      <g fill="none" stroke="#c8a76c">
+        <path d="M100 0v270" strokeOpacity="0.7" />
+        {[14, 112].map((x) => (
+          <g key={x} transform={`translate(${x} 0)`}>
+            <path d="M0 160V52a37 37 0 0 1 74 0v108Z" />
+            <path d="M6 154V53a31 31 0 0 1 62 0v101Z" strokeOpacity="0.45" />
+            <path d="M0 180h74v74H0Z" />
+            <path d="M6 186h62v62H6Z" strokeOpacity="0.45" />
+          </g>
+        ))}
+      </g>
+      <Seal id="ks-xv-seal" cy={135} light="#f3dfb0" base="#d0ab68" dark="#93713a">
+        <text x="100" y="142" textAnchor="middle" fontSize="20" fill="#5d451c" fontFamily="Instrument Serif, serif">
+          XV
+        </text>
+      </Seal>
+    </>
+  )
+}
+
+function VipPass() {
+  return (
+    <>
+      <defs>
+        <linearGradient id="ks-dsp" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#8f66ff" />
+          <stop offset="1" stopColor="#5a2fd6" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M14 0h172a14 14 0 0 1 14 14v162a13 13 0 0 0 0 26v54a14 14 0 0 1-14 14H14a14 14 0 0 1-14-14v-54a13 13 0 0 0 0-26V14A14 14 0 0 1 14 0Z"
+        fill="url(#ks-dsp)"
+      />
+      <path d="M20 189h160" stroke="#fff" strokeOpacity="0.6" strokeWidth="2" strokeDasharray="1 7" strokeLinecap="round" />
+      <g textAnchor="middle" fontFamily="Geist, sans-serif" fontWeight="600">
+        <text x="112" y="44" fontSize="13" letterSpacing="3" fill="#ffe066">
+          PASE
+        </text>
+        <text x="112" y="104" fontSize="58" letterSpacing="-1" fill="#cdf564">
+          VIP
+        </text>
+        <text x="112" y="152" fontSize="30">
+          💃
+        </text>
+      </g>
+      <g fill="#fff">
+        {[0, 7, 11, 20, 26, 31, 41, 46, 54, 60, 69, 73, 82, 90, 95].map((x, i) => (
+          <rect key={x} x={64 + x} y="212" width={i % 3 === 0 ? 4 : 2} height="34" />
+        ))}
+      </g>
+    </>
+  )
+}
+
+const PIECES = {
+  boda: BodaEnvelope,
+  xv: PalaceDoors,
+  despedida: VipPass,
+  baby: BabyEnvelope,
+}

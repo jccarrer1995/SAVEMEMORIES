@@ -9,6 +9,7 @@ import { BabyShowerInvitationView } from '../templates/baby-shower/pages/BabySho
 import { BodaInvitationView } from '../templates/boda/pages/BodaInvitationView.jsx'
 import { BodaResponsesView } from '../templates/boda/pages/BodaResponsesView.jsx'
 import { DarkHalloweenInvitationView } from '../templates/dark-halloween/pages/DarkHalloweenInvitationView.jsx'
+import { NavidadInvitationView } from '../templates/navidad/pages/NavidadInvitationView.jsx'
 import { DespedidaInvitationView } from '../templates/despedida/pages/DespedidaInvitationView.jsx'
 import { HalloweenInvitationView } from '../templates/teen-halloween/pages/HalloweenInvitationView.jsx'
 import { XvInvitationView } from '../templates/xv/pages/XvInvitationView.jsx'
@@ -44,6 +45,10 @@ function TemplateInvitationView({ project, validatedInvite, linkCode, allowQuery
 
   if (project.templateId === 'teen-halloween') {
     return <HalloweenInvitationView {...viewProps} />
+  }
+
+  if (project.templateId === 'navidad') {
+    return <NavidadInvitationView {...viewProps} />
   }
 
   if (project.templateId === 'dark-halloween') {
@@ -129,6 +134,10 @@ export function DemoXvPage() {
 
 export function DemoHalloweenPage() {
   return <InvitationPage projectId="demo-teen-halloween" allowQueryParams />
+}
+
+export function DemoNavidadPage() {
+  return <InvitationPage projectId="demo-navidad" allowQueryParams />
 }
 
 export function DemoDarkHalloweenPage() {

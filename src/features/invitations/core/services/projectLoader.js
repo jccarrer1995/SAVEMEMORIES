@@ -40,8 +40,8 @@ function normalizeContentForTemplate(templateId, originalContent, withAssets) {
       musicaSrc: resolveMusicSrc(originalContent.musicaSrc, '/teen-halloween/background-teen-horror.mp3'),
     }
   }
-  // Sin música guardada: la quinceañera queda en silencio y Dark halloween usa la suya, generada.
-  if (templateId === 'xv' || templateId === 'dark-halloween') {
+  // Sin música guardada: la quinceañera queda en silencio; Dark halloween y Navidad usan la suya, generada.
+  if (['xv', 'dark-halloween', 'navidad'].includes(templateId)) {
     return { ...withAssets, musicaSrc: resolvePublicAssetUrl(originalContent.musicaSrc) }
   }
   if (templateId === 'despedida') {

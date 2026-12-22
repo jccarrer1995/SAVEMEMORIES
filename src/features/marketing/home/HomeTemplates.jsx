@@ -12,6 +12,7 @@ const TEMPLATE_SCREENS = {
   baby: publicUrl('/home/plantilla-baby.webp'),
   'teen-halloween': publicUrl('/home/plantilla-teen-halloween.webp'),
   'dark-halloween': publicUrl('/home/plantilla-dark-halloween.webp'),
+  navidad: publicUrl('/home/plantilla-navidad.webp'),
 }
 
 export function HomeTemplates() {

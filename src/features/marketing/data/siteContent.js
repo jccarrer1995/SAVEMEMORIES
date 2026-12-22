@@ -75,6 +75,13 @@ export const TEMPLATES = [
     demoPath: '/demo/dark-halloween',
     available: true,
   },
+  {
+    id: 'navidad',
+    name: 'Navidad',
+    description: 'Para adultos: miles de luces que forman un árbol, una copa y una estrella. La tuya lleva tu nombre.',
+    demoPath: '/demo/navidad',
+    available: true,
+  },
 ]
 
 export const PROCESS_STEPS = [

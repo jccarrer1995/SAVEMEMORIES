@@ -221,6 +221,19 @@ function LitWindow() {
   )
 }
 
+/** Tarjeta verde profundo con la estrella dorada. */
+function StarCard() {
+  return (
+    <>
+      <rect width="200" height="270" rx="7" fill="#12291f" />
+      <rect x="12" y="12" width="176" height="246" rx="3" fill="none" stroke="#efc37c" strokeWidth="1.5" />
+      <circle cx="118" cy="122" r="42" fill="none" stroke="#efc37c" strokeWidth="1.2" />
+      <path d="M118 44l6 72 48 6-48 6-6 98-6-98-48-6 48-6Z" fill="#efc37c" />
+      <path d="M118 122l24-24-18 26 18 24-24-20-24 20 18-24-18-26Z" fill="#ffe2ac" />
+    </>
+  )
+}
+
 const PIECES = {
   boda: BodaEnvelope,
   xv: PalaceDoors,
@@ -228,4 +241,5 @@ const PIECES = {
   baby: MoonNight,
   'teen-halloween': HauntedDoor,
   'dark-halloween': LitWindow,
+  navidad: StarCard,
 }

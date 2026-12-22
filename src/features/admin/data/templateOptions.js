@@ -8,6 +8,7 @@ export const TEMPLATE_OPTIONS = [
   { id: 'despedida', label: 'Despedida de soltera Juvenil', available: true },
   { id: 'teen-halloween', label: 'Teen halloween', available: true },
   { id: 'dark-halloween', label: 'Dark halloween (adultos)', available: true },
+  { id: 'navidad', label: 'Navidad (adultos)', available: true },
 ]
 
 /**
@@ -57,6 +58,23 @@ export function getTemplateFormFeatures(templateId) {
       padresNoviaLabel: 'Familia paterna (una línea por persona)',
       cronogramaLabel: 'Plan del día (una línea por momento: hora - actividad)',
       cronogramaPlaceholder: '15:00 - Bienvenida\n16:00 - Juegos\n17:00 - Regalos',
+    }
+  }
+
+  if (templateId === 'navidad') {
+    return {
+      ...base,
+      showPadres: false,
+      showDressCode: false,
+      showPaleta: true,
+      showNinos: false,
+      editableCronograma: true,
+      paletaEstiloPlaceholder: 'De gala',
+      paletaDetalleLabel: 'Detalle de vestimenta',
+      paletaDetallePlaceholder: 'Negro, verde profundo o un toque de dorado',
+      musicaLabel: 'Música (URL). Vacía: suena el piano incluido',
+      regalosLabel: 'Intercambio y detalles (uno por línea)',
+      cronogramaPlaceholder: '20:00 - Bienvenida\n21:00 - Cena\n00:00 - Brindis',
     }
   }
 
@@ -132,6 +150,14 @@ export function getProjectFieldLabels(templateId) {
       novio: '',
       novia: 'Nombre de la novia',
       coupleSection: 'Persona',
+    }
+  }
+
+  if (templateId === 'navidad') {
+    return {
+      novio: 'Nombre de la celebración',
+      novia: 'Quién invita',
+      coupleSection: 'Celebración y fecha',
     }
   }
 

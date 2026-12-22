@@ -3,13 +3,14 @@ import { getProjectFieldLabels } from '../data/templateOptions.js'
 /** @typedef {import('../types/projectRecord.js').ProjectFormValues} ProjectFormValues */
 
 /** @type {ReadonlySet<string>} */
-const EVENT_TEMPLATE_IDS = new Set(['boda', 'babyshower', 'despedida', 'xv', 'teen-halloween', 'dark-halloween'])
+const EVENT_TEMPLATE_IDS = new Set(['boda', 'babyshower', 'despedida', 'xv', 'teen-halloween', 'dark-halloween', 'navidad'])
 
 /** @type {Record<string, { novio: string, novia: string }>} */
 const NAME_MESSAGES = {
   boda: { novio: 'Indica el nombre del novio.', novia: 'Indica el nombre de la novia.' },
   babyshower: { novio: 'Indica el nombre del bebé.', novia: 'Indica el nombre de la mamita.' },
   'teen-halloween': { novio: 'Indica el nombre de la fiesta.', novia: 'Indica quién invita.' },
+  navidad: { novio: 'Indica el nombre de la celebración.', novia: 'Indica quién invita.' },
   'dark-halloween': { novio: 'Indica el nombre de la fiesta.', novia: 'Indica quién invita.' },
 }
 

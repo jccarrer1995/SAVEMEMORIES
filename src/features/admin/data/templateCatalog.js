@@ -142,6 +142,26 @@ const CATALOG_DETAILS = {
     ],
     highlights: ['Puerta interactiva', 'Linterna', 'Disfraces', 'Efectos de sonido', 'RSVP'],
   },
+  navidad: {
+    tagline: 'Navidad · adultos',
+    description:
+      'Miles de luces en 3D que forman un árbol y se transforman en la fecha, una copa y una estrella. Al confirmar, la luz del invitado sube al árbol con su nombre.',
+    cover: { src: publicUrl('/home/plantilla-navidad.webp'), alt: 'Árbol de Navidad hecho de luces doradas' },
+    palette: ['#060d0b', '#0d1f19', '#7c1c26', '#efc37c', '#f5ead6'],
+    demoPath: '/demo/navidad',
+    sections: [
+      'Árbol que se enciende al mantener presionado',
+      'Portada',
+      'Fecha escrita con luces',
+      'Foto y palabras de quien invita',
+      'Programa de la noche',
+      'Lugar con mapa',
+      'Vestimenta e intercambio',
+      'Galería (opcional)',
+      'Confirmación con luz propia en el árbol',
+    ],
+    highlights: ['Luces en 3D', 'Elegante', 'Interactiva', 'Piano incluido', 'RSVP'],
+  },
   'dark-halloween': {
     tagline: 'Adultos · terror fotográfico',
     description:

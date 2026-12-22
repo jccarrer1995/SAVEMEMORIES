@@ -114,6 +114,19 @@ ${novia.trim() || 'La casa'}`
 }
 
 /**
+ * @param {{ novio?: string, novia?: string }} names `novio` es la celebración y `novia` quien invita.
+ */
+export function buildNavidadSmsTemplate({ novio = '', novia = '' } = {}) {
+  return `Hay un lugar en la mesa con tu nombre: ${novio.trim() || 'nuestra cena de Navidad'}.
+
+Falta tu luz. Enciéndela aquí, con sonido:
+${SMS_TEMPLATE_LINK_TOKEN}
+
+Con cariño,
+${novia.trim() || 'Quienes te esperan'}`
+}
+
+/**
  * @param {import('../../../admin/types/projectRecord.js').ProjectRecord | { smsTemplate?: string, templateId?: string, content?: Record<string, unknown> }} project
  */
 export function getProjectSmsTemplate(project) {
@@ -129,6 +142,9 @@ export function getProjectSmsTemplate(project) {
   }
   if (project.templateId === 'babyshower') {
     return buildBabyShowerSmsTemplate({ novio: asText(content.novio), novia: asText(content.novia) })
+  }
+  if (project.templateId === 'navidad') {
+    return buildNavidadSmsTemplate({ novio: asText(content.novio), novia: asText(content.novia) })
   }
   if (project.templateId === 'dark-halloween') {
     return buildDarkHalloweenSmsTemplate({ novio: asText(content.novio), novia: asText(content.novia) })
